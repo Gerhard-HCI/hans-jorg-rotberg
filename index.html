@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 .tabs{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
 .tabs-in{max-width:720px;margin:0 auto;display:flex;padding:0 4px}
-.tab{flex:1;padding:14px 8px 12px;text-align:center;font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;color:var(--ink-mute);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tab{flex:1;padding:14px 4px 12px;text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500;color:var(--ink-mute);border-bottom:2px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
 .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
 .tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 
@@ -205,6 +205,19 @@ main{max-width:720px;margin:0 auto;padding:0 16px 80px}
 footer{padding:40px 16px 50px;text-align:center;font-size:12px;color:var(--ink-mute);border-top:1px solid var(--line);margin-top:30px}
 footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:8px}
 
+.dh-intro{font-size:13px;color:var(--ink-soft);margin:-6px 0 16px;padding:12px 14px;background:var(--paper-warm);border-radius:var(--rad-sm);border-left:2px solid var(--gold);line-height:1.55;font-style:italic;font-family:var(--serif);font-size:14.5px}
+.disc-city{font-family:var(--serif);font-size:30px;font-weight:500;margin:0 0 2px;letter-spacing:-.01em;line-height:1}
+.disc-city-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-mute);margin-bottom:20px}
+.disc-cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:24px 0 2px;font-weight:600;padding-left:14px;position:relative}
+.disc-cat:first-of-type{margin-top:8px}
+.disc-cat::before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:var(--gold)}
+.disc-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft);color:var(--ink);transition:background .15s;min-height:44px}
+.disc-item:first-of-type{border-top:0}
+.disc-cat + .disc-item{border-top:0}
+.disc-item:active{background:var(--paper-warm)}
+.disc-item .t{flex:1;font-family:var(--serif);font-size:16.5px;line-height:1.3;font-weight:500}
+.disc-item .ar{color:var(--gold);font-size:12px;flex-shrink:0;opacity:.55;letter-spacing:.04em}
+
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#f3eee0;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;box-shadow:var(--sh-lg)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -231,6 +244,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 <nav class="tabs" role="tablist">
   <div class="tabs-in">
     <button class="tab" role="tab" aria-selected="true"  data-tab="itinerary">Itinerary</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="discover">Discover</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="utilities">Utilities</button>
     <button class="tab" role="tab" aria-selected="false" data-tab="emergency">Emergency</button>
   </div>
@@ -248,13 +262,24 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     <div class="h-for">A Self-Guided Journey for</div>
     <div class="h-guests">Dr. Hans-Jörg &amp; Greta Rotberg</div>
     <div class="h-meta">
-      <div>Tokyo Stay<strong>New Otani · The Gate</strong></div>
+      <div>Tokyo Stay<strong>Otani Garden Tower · The Gate</strong></div>
       <div>Kyoto Stay<strong>The Gate Hotel</strong></div>
       <div>Programme<strong>Self-Guided · 9 Dinners</strong></div>
     </div>
   </div>
   <div class="sect"><h2>Day by Day</h2><div class="r"></div></div>
   <div id="days"></div>
+</section>
+
+<section class="panel" id="p-discover">
+  <div class="hero" style="padding:32px 4px 22px">
+    <div class="eyebrow">Beyond the Programme</div>
+    <h1 class="h-title" style="font-size:clamp(40px,11vw,60px)">Discover</h1>
+    <div class="h-cities"><em>Sightseeing · Activities · Shopping</em></div>
+    <div class="h-rule"></div>
+    <div class="dh-intro">A curated set of open suggestions to weave into free hours. Each entry opens directly in Google Maps — tap any line. Nothing here is booked; flag anything you'd like Gerhard to arrange.</div>
+  </div>
+  <div id="discover-list"></div>
 </section>
 
 <section class="panel" id="p-utilities">
@@ -376,8 +401,8 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     days:[
       {date:'2026-05-25',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Arrival · Tokyo',stops:[
         {time:'08:50',period:'morning',title:'Narita Airport (NRT)',type:'arrival',status:'confirmed',locationName:'Narita International Airport',mapsQuery:'Narita International Airport',notes:"Clear immigration and collect baggage. Best transfers into central Tokyo: the Airport Limousine Bus direct to the New Otani (≈100 min, ¥3,200), the Narita Express to Tokyo Station then a short taxi (≈75 min), or a private taxi (≈70–90 min, ¥25–30,000)."},
-        {time:'~11:00',period:'morning',title:'Hotel New Otani Tokyo',type:'hotel',status:'confirmed',locationName:'Hotel New Otani Tokyo, Kioi-cho',mapsQuery:'Hotel New Otani Tokyo',notes:"Check in at the Main Building. The Garden Tower sits within a 400-year-old Japanese garden — one of central Tokyo's most surprising green spaces, worth a quiet walk on arrival."},
-        {time:'Evening',period:'evening',title:'Quiet first evening',type:'free',status:'suggestion',locationName:'Hotel New Otani Tokyo',mapsQuery:'Hotel New Otani Tokyo',notes:"No dinner committed tonight. Light room service or a stroll through the garden if energy permits. Withdraw ¥80,000+ at the 7-Eleven ATM in the hotel basement — many venues this week prefer cash."}
+        {time:'~11:00',period:'morning',title:'Hotel New Otani · Garden Tower',type:'hotel',status:'confirmed',locationName:'Hotel New Otani Tokyo Garden Tower, Chiyoda, Tokyo',mapsQuery:'Hotel New Otani Tokyo Garden Tower',notes:"Check in at the Garden Tower — the modern circular high-rise on the New Otani estate, overlooking the historic 400-year-old Japanese garden that gives the property its name. Worth a quiet walk in the garden on arrival."},
+        {time:'Evening',period:'evening',title:'Quiet first evening',type:'free',status:'suggestion',locationName:'Hotel New Otani Tokyo Garden Tower',mapsQuery:'Hotel New Otani Tokyo Garden Tower',notes:"No dinner committed tonight. Light room service or a stroll through the garden if energy permits. Withdraw ¥80,000+ at the 7-Eleven ATM in the hotel basement — many venues this week prefer cash."}
       ],notes:'Activate your eSIM before landing — coverage is excellent across the country from the moment you exit the aircraft.'},
 
       {date:'2026-05-26',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nakano',stops:[
@@ -392,7 +417,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 
       {date:'2026-05-28',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakiniku Nakahara',stops:[
         {time:'~13:00',period:'afternoon',title:'Ramen lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Ramen · Casual',mapsQuery:'ramen restaurant Tokyo',notes:"Tokyo has more outstanding ramen counters than any city in the world. Tsuta in Yoyogi-Uehara remains one of the great shoyu bowls; Afuri's yuzu shio is a lighter classic. Walk in around 13:00 for short queues."},
-        {time:'16:00',period:'afternoon',title:'Optional · forward heavy luggage to Kyoto',type:'logistics',status:'suggestion',locationName:'Hotel New Otani Tokyo',mapsQuery:'Hotel New Otani Tokyo',notes:"If preferred, the concierge can arrange Ta-Q-Bin overnight luggage forwarding directly to The Gate Hotel Kyoto — bags arrive ahead of you on Friday afternoon. Drop bags at the bell desk by 16:00 to make the cut-off."},
+        {time:'16:00',period:'afternoon',title:'Optional · forward heavy luggage to Kyoto',type:'logistics',status:'suggestion',locationName:'Hotel New Otani Tokyo Garden Tower',mapsQuery:'Hotel New Otani Tokyo Garden Tower',notes:"If preferred, the concierge can arrange Ta-Q-Bin overnight luggage forwarding directly to The Gate Hotel Kyoto — bags arrive ahead of you on Friday afternoon. Drop bags at the Garden Tower bell desk by 16:00 to make the cut-off."},
         {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name."}
       ],notes:'Last full Tokyo day before Kyoto. Pack tonight if not forwarding luggage.'},
 
@@ -445,6 +470,80 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
   };
 
   const SL={confirmed:'Confirmed',requested:'Requested','walk-in':'Walk-in',self:'Self-booked',suggestion:'Suggestion',tentative:'Tentative',transfer:'Transfer'};
+
+  // [EDIT] DISCOVER — open suggestions surfaced in the Discover tab.
+  // Each item is [title, google-maps-query]. The query opens in Google Maps directly.
+  const DISCOVER={
+    'Tokyo':{
+      sub:'Suggestions for free hours in the capital',
+      Sightseeing:[
+        ['Senso-ji + Asakusa backstreets','Senso-ji Temple Asakusa Tokyo'],
+        ['Meiji Shrine + Yoyogi Park walk','Meiji Shrine Tokyo'],
+        ['teamLab Borderless','teamLab Borderless Azabudai Hills Tokyo'],
+        ['teamLab Planets TOKYO','teamLab Planets Toyosu Tokyo'],
+        ['Tokyo Tower at sunset','Tokyo Tower'],
+        ['Shibuya Scramble Crossing + rooftop views','Shibuya Scramble Crossing'],
+        ['Toyosu Market — dawn fish atmosphere','Toyosu Fish Market Tokyo'],
+        ['Imperial Palace East Gardens','Imperial Palace East Garden Tokyo'],
+        ['Daikanyama + Nakameguro canal walk','Meguro River Nakameguro Tokyo']
+      ],
+      Activities:[
+        ['Private sushi-making class','sushi making class Tokyo'],
+        ['Knife shopping + sharpening in Kappabashi','Kappabashi knife street Tokyo'],
+        ['Tea ceremony in a modern Tokyo setting','tea ceremony Tokyo'],
+        ['Cocktail omakase at Bar Benfiddich','Bar Benfiddich Shinjuku Tokyo'],
+        ['Vinyl listening bars in Shibuya / Ebisu','vinyl bar Shibuya Tokyo'],
+        ['Architecture tour — Omotesando, Aoyama, Azabudai','Omotesando architecture Tokyo'],
+        ['Private art / gallery tour','contemporary art gallery Tokyo'],
+        ['Day trip to Kamakura — temples + ocean','Kamakura Japan']
+      ],
+      Shopping:[
+        ['Ginza luxury — Japanese craftsmanship focus','Ginza Tokyo shopping'],
+        ['Isetan Shinjuku depachika food floor','Isetan Shinjuku'],
+        ['Kappabashi kitchen town','Kappabashi Tokyo'],
+        ['Nakameguro lifestyle boutiques','Nakameguro Tokyo shopping'],
+        ['Aesop · Visvim · Kapital · Beams Japan','Beams Japan Shinjuku'],
+        ['Vintage watches at Nakano Broadway','Nakano Broadway Tokyo'],
+        ['Stationery at Itoya Ginza','Itoya Ginza Tokyo'],
+        ['Japanese denim — Daikanyama / Harajuku','Kapital Ebisu Tokyo']
+      ]
+    },
+    'Kyoto · Osaka':{
+      sub:'Suggestions across the Kansai chapter',
+      Sightseeing:[
+        ['Fushimi Inari Taisha — early morning','Fushimi Inari Taisha Kyoto'],
+        ['Kinkaku-ji','Kinkaku-ji Kyoto'],
+        ['Kiyomizu-dera at sunset into Gion','Kiyomizu-dera Kyoto'],
+        ['teamLab Biovortex Kyoto','teamLab Biovortex Kyoto'],
+        ["Philosopher's Path — bicycle stroll",'Philosophers Path Kyoto'],
+        ['Arashiyama bamboo grove + river','Arashiyama Bamboo Grove Kyoto'],
+        ['Osaka Castle','Osaka Castle'],
+        ['Dotonbori at night — food & energy','Dotonbori Osaka'],
+        ['Nara half-day — temples & deer','Nara Park Japan']
+      ],
+      Activities:[
+        ['Tea ceremony in a Kyoto townhouse','tea ceremony machiya Kyoto'],
+        ['Wagashi-making workshop','wagashi making class Kyoto'],
+        ['Private sake tasting in Fushimi','Fushimi sake brewery Kyoto'],
+        ['Kimono dressing + photography','kimono rental Kyoto'],
+        ['Contemporary ceramic + gallery visits','ceramic gallery Kyoto'],
+        ['Riverboat on the Hozugawa River','Hozugawa River boat ride'],
+        ['Osaka street-food crawl','Dotonbori street food Osaka'],
+        ['Private Zen meditation session','Zen meditation Kyoto temple']
+      ],
+      Shopping:[
+        ['Kyoto ceramics & lacquerware','Kyoto ceramics Teramachi'],
+        ['Japanese incense shops in Kyoto','Shoyeido Kyoto incense'],
+        ['Antiques around Shinmonzen','Shinmonzen Kyoto antiques'],
+        ["Knife stores in Osaka's Doguyasuji",'Doguyasuji Osaka'],
+        ['Matcha & tea boutiques in Uji','Uji matcha tea'],
+        ['High-end secondhand luxury in Osaka','secondhand luxury Osaka'],
+        ['Kyoto handmade paper & stationery','Kamiji Kakimoto Kyoto'],
+        ['Japanese crafts at Kyoto Handicraft Center','Kyoto Handicraft Center']
+      ]
+    }
+  };
+
   const $=(s,c=document)=>c.querySelector(s);
   const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
   const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -466,7 +565,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
   }
 
   function setupTabs(){
-    const tabs=$$('.tab'),panels={itinerary:$('#p-itinerary'),utilities:$('#p-utilities'),emergency:$('#p-emergency')};
+    const tabs=$$('.tab'),panels={itinerary:$('#p-itinerary'),discover:$('#p-discover'),utilities:$('#p-utilities'),emergency:$('#p-emergency')};
     tabs.forEach(t=>{
       t.addEventListener('click',()=>{
         const k=t.dataset.tab;
@@ -631,7 +730,20 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     }).join('');
   }
 
-  function init(){startClock();setupTabs();renderDays();setupFx();buildTables();}
+  function buildDiscover(){
+    const target=$('#discover-list');if(!target)return;
+    target.innerHTML=Object.entries(DISCOVER).map(([city,data])=>{
+      const sections=['Sightseeing','Activities','Shopping'].map(cat=>{
+        const items=data[cat].map(([title,q])=>
+          `<a class="disc-item" href="${mapsUrl(q)}" target="_blank" rel="noopener"><span class="t">${title}</span><span class="ar">Open Map →</span></a>`
+        ).join('');
+        return `<div class="disc-cat">${cat}</div>${items}`;
+      }).join('');
+      return `<div class="card"><div class="disc-city">${city}</div><div class="disc-city-sub">${data.sub}</div>${sections}</div>`;
+    }).join('');
+  }
+
+  function init(){startClock();setupTabs();renderDays();setupFx();buildTables();buildDiscover();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
