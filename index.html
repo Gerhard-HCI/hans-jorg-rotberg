@@ -206,6 +206,64 @@ footer{padding:40px 16px 50px;text-align:center;font-size:12px;color:var(--ink-m
 footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:8px}
 
 .dh-intro{font-size:13px;color:var(--ink-soft);margin:-6px 0 16px;padding:12px 14px;background:var(--paper-warm);border-radius:var(--rad-sm);border-left:2px solid var(--gold);line-height:1.55;font-style:italic;font-family:var(--serif);font-size:14.5px}
+
+/* Featured external list — the Scherrer card */
+.feat{
+  background:linear-gradient(180deg,#0a1733 0%,#142647 100%);
+  color:#f3eee0;
+  border-radius:var(--rad);
+  padding:24px 22px;
+  margin-bottom:20px;
+  box-shadow:var(--sh-md);
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(244,229,191,.12);
+}
+.feat::before{
+  content:'';
+  position:absolute;
+  top:-40px;right:-40px;
+  width:160px;height:160px;
+  background:radial-gradient(circle,rgba(201,165,92,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.feat .lbl{
+  font-size:10px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--gold-soft);font-weight:600;
+  margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.feat .lbl::before{content:'';width:18px;height:1px;background:var(--gold-soft)}
+.feat h3.ft{
+  font-family:var(--serif);font-size:30px;font-weight:500;
+  line-height:1.1;margin:0 0 4px;letter-spacing:-.01em;
+  color:#f3eee0;
+}
+.feat .by{
+  font-family:var(--serif);font-style:italic;font-size:16px;
+  color:var(--gold-soft);margin-bottom:14px;
+}
+.feat .by .copy{font-size:11px;font-style:normal;letter-spacing:.06em;opacity:.7;margin-right:4px;font-family:var(--sans)}
+.feat p{
+  font-size:13.5px;line-height:1.6;color:rgba(243,238,224,.78);
+  margin:0 0 18px;max-width:90%;
+}
+.feat .cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--gold);color:var(--ink);
+  padding:11px 18px;border-radius:99px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  min-height:42px;
+}
+.feat .cta:active{background:var(--gold-soft)}
+.feat .tip{
+  margin-top:14px;
+  font-size:12px;color:rgba(243,238,224,.55);
+  font-style:italic;font-family:var(--serif);font-size:13.5px;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.feat .tip::before{content:'◆';color:var(--gold-soft);font-style:normal;font-size:9px;margin-top:4px}
+
 .disc-city{font-family:var(--serif);font-size:30px;font-weight:500;margin:0 0 2px;letter-spacing:-.01em;line-height:1}
 .disc-city-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-mute);margin-bottom:20px}
 .disc-cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:24px 0 2px;font-weight:600;padding-left:14px;position:relative}
@@ -279,6 +337,16 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     <div class="h-rule"></div>
     <div class="dh-intro">A curated set of open suggestions to weave into free hours. Each entry opens directly in Google Maps — tap any line. Nothing here is booked; flag anything you'd like Gerhard to arrange.</div>
   </div>
+
+  <div class="feat" role="article">
+    <div class="lbl">Editor's Reference</div>
+    <h3 class="ft">The Ultimate Shopping List</h3>
+    <div class="by"><span class="copy">©</span>John Scherrer</div>
+    <p>An extraordinary, hand-built Google Map of Japan's most considered shops — vintage, design, denim, ceramics, kitchenware, craft. The single best on-the-ground reference for serious shopping in Tokyo, Kyoto and beyond.</p>
+    <a class="cta" href="https://maps.app.goo.gl/y5dzkZR4L56yY3po8?g_st=i" target="_blank" rel="noopener">Open the Map →</a>
+    <div class="tip">Most powerful when used alongside your live location — open the map and look for nearby pins wherever the afternoon ends up.</div>
+  </div>
+
   <div id="discover-list"></div>
 </section>
 
@@ -340,7 +408,9 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
       <li data-em="⚡"><strong>Power.</strong> 100 V at 50/60 Hz. Two-pronged sockets. European travellers need a voltage adapter.</li>
     </ul>
     <h4>💬 Direct line to Happy Camper</h4>
-    <p style="font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.6">A direct WhatsApp line to Gerhard runs throughout the trip (<strong>+81 80 6989 2107</strong>) — the fastest channel for restaurant confirmations, last-minute changes, or anything that needs sorting on the ground. Gerhard also joins the family for dinner on <strong>Fri 29 May at Maeda</strong> and again on <strong>Wed 3 June at J-Free</strong>.</p>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 14px;line-height:1.6">A direct WhatsApp line to Gerhard runs throughout the trip (<strong>+81 80 6989 2107</strong>) — the fastest channel for restaurant confirmations, last-minute changes, or anything that needs sorting on the ground. Gerhard also joins the family for dinner on <strong>Fri 29 May at Maeda</strong> and again on <strong>Wed 3 June at J-Free</strong>.</p>
+    <h4>🗺 For serious shopping</h4>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.6">John Scherrer's <strong>Ultimate Shopping List</strong> — a hand-built Google Map covering Japan's most considered shops — is the single best on-the-ground reference. Find it in the <strong>Discover</strong> tab, or open it <a href="https://maps.app.goo.gl/y5dzkZR4L56yY3po8?g_st=i" target="_blank" rel="noopener" style="color:var(--gold);border-bottom:1px solid var(--gold)">directly here</a>. Most useful when combined with your live location.</p>
   </div>
 </section>
 
