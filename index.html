@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a1733">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Hans-Jörg Rotberg · Japan 2026 · Happy Camper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Rotberg · Japan 2026 · Happy Camper · self-guided · reservations in HJ Rotberg's name
+   Status colors taken directly from source xlsx legend.
+   [EDIT] Trip data is in the TRIP object near the bottom of the script. */
+:root{
+  --ink:#0a1733;--ink-soft:#2a3554;--ink-mute:#5b6685;
+  --paper:#f7f4ee;--paper-warm:#efeae0;--card:#fff;
+  --line:#e3dccd;--line-soft:#ede7d8;
+  --gold:#b08d4a;--gold-soft:#c9a55c;--sakura:#d9748a;
+  --c-bg:#D9EAD3;--c-ink:#2a5c2a;--c-br:#b8d4b0;     /* confirmed */
+  --r-bg:#00FFFF;--r-ink:#00595a;--r-br:#00cccc;     /* requested */
+  --w-bg:#FFF2CC;--w-ink:#7a5c1f;--w-br:#ecd99c;     /* walk-in */
+  --s-bg:#F4CCCC;--s-ink:#7a3c3c;--s-br:#e0a8a8;     /* self */
+  --g-bg:#9FC5E8;--g-ink:#1c4a76;--g-br:#76a8d2;     /* suggestion */
+  --sh-sm:0 1px 3px rgba(10,23,51,.06);
+  --sh-md:0 2px 8px rgba(10,23,51,.06),0 8px 24px rgba(10,23,51,.06);
+  --sh-lg:0 6px 18px rgba(10,23,51,.08),0 18px 48px rgba(10,23,51,.08);
+  --rad-sm:10px;--rad:16px;
+  --serif:'Cormorant Garamond','Times New Roman',serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;letter-spacing:-.005em;min-height:100vh;padding-bottom:env(safe-area-inset-bottom);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.topbar{position:sticky;top:0;z-index:50;background:var(--ink);color:#f3eee0;padding:calc(env(safe-area-inset-top) + 10px) 16px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.topbar-inner{display:flex;align-items:center;gap:12px;max-width:720px;margin:0 auto}
+.mono{width:36px;height:36px;border:1px solid rgba(244,229,191,.5);color:var(--gold-soft);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-style:italic;font-weight:500;flex-shrink:0}
+.brand{flex:1;min-width:0}
+.brand .n{font-family:var(--serif);font-size:18px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand .s{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,224,.6);margin-top:2px}
+.clk{text-align:right;font-variant-numeric:tabular-nums;flex-shrink:0}
+.clk .t{font-family:var(--serif);font-size:18px;font-weight:500;line-height:1}
+.clk .l{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(243,238,224,.55);margin-top:4px}
+
+.tabs{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs-in{max-width:720px;margin:0 auto;display:flex;padding:0 4px}
+.tab{flex:1;padding:14px 8px 12px;text-align:center;font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:500;color:var(--ink-mute);border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+
+main{max-width:720px;margin:0 auto;padding:0 16px 80px}
+.panel{display:none;padding-top:18px}
+.panel.active{display:block}
+
+.hero{padding:36px 4px 30px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:10.5px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.h-title{font-family:var(--serif);font-size:clamp(48px,13vw,76px);font-weight:500;line-height:1;letter-spacing:-.02em;margin:0 0 10px}
+.h-cities{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink-soft);margin-bottom:6px}
+.h-dates{font-size:13px;color:var(--ink-mute);letter-spacing:.04em;margin-bottom:28px}
+.h-rule{width:28px;height:1px;background:var(--gold);margin:0 0 22px}
+.h-for{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:6px}
+.h-guests{font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.2}
+.h-meta{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.h-meta div{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);line-height:1.4}
+.h-meta strong{display:block;font-family:var(--serif);font-style:italic;font-size:15px;text-transform:none;letter-spacing:0;color:var(--ink);margin-top:4px;font-weight:500}
+
+.sect{display:flex;align-items:baseline;gap:14px;margin:32px 0 16px;padding:0 4px}
+.sect h2{font-family:var(--serif);font-size:28px;font-weight:500;letter-spacing:-.01em;margin:0}
+.sect .r{flex:1;height:1px;background:var(--line)}
+
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin-bottom:12px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+.day.today{border-color:var(--gold);box-shadow:var(--sh-md)}
+.day.today .dh::after{content:'TODAY';position:absolute;top:14px;right:50px;background:var(--gold);color:#fff;font-size:9px;letter-spacing:.18em;font-weight:600;padding:3px 7px;border-radius:3px}
+.dh{padding:18px 20px;display:flex;align-items:center;gap:14px;cursor:pointer;user-select:none;position:relative;min-height:56px}
+.dnum{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);width:36px;flex-shrink:0}
+.dinfo{flex:1;min-width:0}
+.ddate{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.2}
+.dtitle{font-size:12.5px;color:var(--ink-mute);margin-top:2px}
+.pill{display:inline-block;font-size:9.5px;letter-spacing:.18em;font-weight:500;text-transform:uppercase;color:var(--gold);border:1px solid var(--line);padding:2px 7px;border-radius:99px;margin-right:6px;vertical-align:middle}
+.chev{width:28px;height:28px;display:grid;place-items:center;flex-shrink:0;transition:transform .25s;color:var(--ink-mute)}
+.day[open] .chev{transform:rotate(180deg)}
+.db{display:none;padding:0 20px 22px;border-top:1px solid var(--line-soft)}
+.day[open] .db{display:block}
+.dbi{padding-top:18px}
+
+.wx{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--paper-warm);border-radius:var(--rad-sm);margin-bottom:16px;font-size:13px}
+.wx .i{font-size:22px;line-height:1;flex-shrink:0}
+.wx .tp{font-family:var(--serif);font-size:17px;font-weight:500}
+.wx .tp .sp{color:var(--ink-mute);margin:0 4px}
+.wx .ds{color:var(--ink-mute);font-size:12px}
+.wx .rn{margin-left:auto;font-size:11.5px;color:var(--ink-soft)}
+.wx .fb{color:var(--ink-mute);font-style:italic}
+
+.slot{margin-top:18px}
+.slot:first-child{margin-top:0}
+.slbl{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:10px;padding-left:14px;position:relative}
+.slbl::before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:var(--gold)}
+
+.stop{border-left:1px solid var(--line);padding:4px 0 14px 18px;margin-left:6px;position:relative}
+.stop:last-child{padding-bottom:4px}
+.stop::before{content:'';position:absolute;left:-4px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--card);border:1.5px solid var(--gold)}
+.st-time{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:2px;font-weight:500}
+.st-title{font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.25;margin:0 0 2px}
+.st-style{font-size:11.5px;color:var(--ink-mute);margin-bottom:6px}
+.st-notes{font-size:13.5px;color:var(--ink-soft);margin:6px 0 0;line-height:1.55}
+.st-notes em{color:var(--ink-mute);font-style:italic}
+
+.brow{margin:8px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.b{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:99px;font-weight:600;border:1px solid transparent}
+.b.confirmed{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-br)}
+.b.requested{background:var(--r-bg);color:var(--r-ink);border-color:var(--r-br)}
+.b.walk-in{background:var(--w-bg);color:var(--w-ink);border-color:var(--w-br)}
+.b.self{background:var(--s-bg);color:var(--s-ink);border-color:var(--s-br)}
+.b.suggestion{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-br)}
+.b.tentative{background:#f0ebe0;color:#6f5630;border-color:#dccc9f}
+.b.transfer{background:#e6e7eb;color:#3b3f4d;border-color:#c4c7d1}
+
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.act{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;font-size:11.5px;font-weight:500;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink);min-height:36px;transition:background .15s}
+.act:active{background:var(--paper-warm)}
+.act.p{background:var(--ink);color:#f3eee0;border-color:var(--ink)}
+.act.p:active{background:var(--ink-soft)}
+
+.dnotes{background:var(--paper-warm);border-left:2px solid var(--gold);padding:12px 14px;border-radius:0 var(--rad-sm) var(--rad-sm) 0;margin-top:16px;font-size:13px;color:var(--ink-soft);line-height:1.55}
+.dnotes strong{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;font-weight:600}
+
+.host{display:flex;align-items:center;gap:10px;background:var(--ink);color:#f3eee0;padding:10px 14px;border-radius:var(--rad-sm);margin-top:12px;font-size:13px;line-height:1.4}
+.host .hm{width:28px;height:28px;border:1px solid rgba(244,229,191,.45);color:var(--gold-soft);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:15px;flex-shrink:0}
+.host .hl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,224,.6);display:block;margin-bottom:1px}
+.host .ht{font-family:var(--serif);font-style:italic;font-size:15px;font-weight:500}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px 20px;margin-bottom:16px;box-shadow:var(--sh-sm)}
+.card h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 16px}
+.card h4{font-family:var(--serif);font-size:16px;font-weight:500;margin:18px 0 8px;color:var(--ink-soft)}
+
+.resn{font-size:12.5px;color:var(--ink-soft);margin:-6px 0 16px;padding:12px 14px;background:var(--paper-warm);border-radius:var(--rad-sm);border-left:2px solid var(--gold);line-height:1.55}
+.resn strong{color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14.5px}
+
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 14px}
+.legend .b{font-size:9.5px;padding:4px 9px}
+
+.fx{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end;margin-bottom:14px}
+.fxf{display:flex;flex-direction:column;gap:4px}
+.fxf label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-mute)}
+.fxf input{font:inherit;font-family:var(--serif);font-size:24px;font-weight:500;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad-sm);background:var(--paper);color:var(--ink);width:100%;-moz-appearance:textfield}
+.fxf input::-webkit-outer-spin-button,.fxf input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fxf input:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.fxsw{align-self:center;margin-bottom:4px;width:36px;height:36px;border-radius:50%;background:var(--paper-warm);display:grid;place-items:center;color:var(--ink-soft);font-size:18px}
+.fxrt{font-size:13px;color:var(--ink-mute);text-align:center;display:flex;justify-content:center;align-items:center;gap:8px}
+.fxrt strong{color:var(--ink);font-weight:500}
+.fxrt button{font-size:11px;text-decoration:underline;color:var(--gold)}
+
+.eb{margin-top:14px}
+.eb:first-of-type{margin-top:0}
+.et{font-family:var(--serif);font-size:17px;font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.et .cr{font-size:9px;letter-spacing:.2em;background:var(--sakura);color:#fff;padding:2px 6px;border-radius:3px;font-weight:600}
+.eb p{font-size:13.5px;color:var(--ink-soft);margin:0 0 8px;line-height:1.6}
+.eb ul{margin:8px 0 0;padding:0;list-style:none}
+.eb li{font-size:13.5px;color:var(--ink-soft);padding:6px 0 6px 26px;position:relative;line-height:1.55}
+.eb li::before{content:attr(data-em);position:absolute;left:0;top:6px;font-size:14px}
+
+.tr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-top:1px solid var(--line-soft)}
+.tr:first-of-type{border-top:0;padding-top:4px}
+.tr .n{font-family:var(--serif);font-size:17px;font-weight:500;margin-bottom:2px;line-height:1.2}
+.tr .m{font-size:12px;color:var(--ink-mute)}
+.tr .gj{font-size:11.5px;color:var(--gold);font-style:italic;font-family:var(--serif)}
+.cp{flex-shrink:0;padding:5px 10px;border-radius:99px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;white-space:nowrap;margin-top:2px;border:1px solid transparent}
+.cp.confirmed{background:var(--c-bg);color:var(--c-ink);border-color:var(--c-br)}
+.cp.requested{background:var(--r-bg);color:var(--r-ink);border-color:var(--r-br)}
+.cp.walk-in{background:var(--w-bg);color:var(--w-ink);border-color:var(--w-br)}
+.cp.self{background:var(--s-bg);color:var(--s-ink);border-color:var(--s-br)}
+.cp.suggestion{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-br)}
+
+.nl{margin:6px 0 0;padding:0;list-style:none}
+.nl li{padding:8px 0 8px 28px;position:relative;font-size:13.5px;color:var(--ink-soft);line-height:1.6;border-top:1px solid var(--line-soft)}
+.nl li:first-child{border-top:0}
+.nl li::before{content:attr(data-em);position:absolute;left:0;top:8px;font-size:15px}
+.nl strong{color:var(--ink);font-weight:600}
+
+.eg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.eb-btn{background:var(--ink);color:#f3eee0;padding:14px;border-radius:var(--rad-sm);display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:72px;border:1px solid rgba(255,255,255,.08);text-align:left}
+.eb-btn:active{background:var(--ink-soft)}
+.eb-btn .l{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(243,238,224,.65)}
+.eb-btn .v{font-family:var(--serif);font-size:18px;font-weight:500}
+
+.cr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.cr:first-of-type{border-top:0}
+.cr .n{font-family:var(--serif);font-size:17px;font-weight:500;margin-bottom:2px}
+.cr .r{font-size:11.5px;color:var(--ink-mute)}
+.cb{background:var(--ink);color:#f3eee0;padding:9px 16px;border-radius:99px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;flex-shrink:0}
+.cb:active{background:var(--ink-soft)}
+.cb.alt{background:var(--card);color:var(--ink);border:1px solid var(--ink)}
+
+.ph{display:grid;gap:4px;padding:14px 0;border-top:1px solid var(--line-soft)}
+.ph:first-of-type{border-top:0}
+.ph .ja{font-family:var(--serif);font-size:22px;font-weight:500;line-height:1.2}
+.ph .ro{font-style:italic;color:var(--gold);font-size:13.5px;font-family:var(--serif)}
+.ph .en{font-size:13px;color:var(--ink-mute)}
+
+footer{padding:40px 16px 50px;text-align:center;font-size:12px;color:var(--ink-mute);border-top:1px solid var(--line);margin-top:30px}
+footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:8px}
+
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#f3eee0;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;box-shadow:var(--sh-lg)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}}
+@media (min-width: 600px){body{font-size:16.5px}main{padding:0 24px 80px}.hero{padding:48px 4px 36px}.h-meta{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="mono">R</div>
+    <div class="brand">
+      <div class="n">Rotberg · Japan</div>
+      <div class="s">Tokyo · Kyoto · Osaka · 2026</div>
+    </div>
+    <div class="clk">
+      <div class="t" id="ct">—:—</div>
+      <div class="l" id="cl">JST</div>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <div class="tabs-in">
+    <button class="tab" role="tab" aria-selected="true"  data-tab="itinerary">Itinerary</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="utilities">Utilities</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="emergency">Emergency</button>
+  </div>
+</nav>
+
+<main>
+
+<section class="panel active" id="p-itinerary">
+  <div class="hero">
+    <div class="eyebrow">Private Travel · 2026</div>
+    <h1 class="h-title">Japan</h1>
+    <div class="h-cities"><em>Tokyo · Kyoto · Osaka</em></div>
+    <div class="h-dates">25 May – 4 June 2026 · Ten Nights</div>
+    <div class="h-rule"></div>
+    <div class="h-for">A Self-Guided Journey for</div>
+    <div class="h-guests">Dr. Hans-Jörg &amp; Greta Rotberg</div>
+    <div class="h-meta">
+      <div>Tokyo Stay<strong>New Otani · The Gate</strong></div>
+      <div>Kyoto Stay<strong>The Gate Hotel</strong></div>
+      <div>Programme<strong>Self-Guided · 9 Dinners</strong></div>
+    </div>
+  </div>
+  <div class="sect"><h2>Day by Day</h2><div class="r"></div></div>
+  <div id="days"></div>
+</section>
+
+<section class="panel" id="p-utilities">
+  <div class="card">
+    <h3>Confirmed Tables</h3>
+    <div class="resn">All reservations have been made in <strong>Dr. Hans-Jörg Rotberg's</strong> name — please present this name at the door.</div>
+    <div class="legend">
+      <span class="b confirmed">Confirmed</span>
+      <span class="b requested">Requested</span>
+      <span class="b walk-in">Walk-in</span>
+      <span class="b self">Self-booked</span>
+      <span class="b suggestion">Suggestion</span>
+    </div>
+    <div id="tables"></div>
+  </div>
+
+  <div class="card">
+    <h3>¥ JPY · USD Converter</h3>
+    <div class="fx">
+      <div class="fxf"><label for="jpy">Japanese Yen</label><input id="jpy" type="number" inputmode="numeric" value="10000" min="0"></div>
+      <div class="fxsw">⇄</div>
+      <div class="fxf"><label for="usd">US Dollar</label><input id="usd" type="number" inputmode="decimal" value="64.52" min="0" step="0.01"></div>
+    </div>
+    <div class="fxrt"><span>1 USD = <strong id="rt">155</strong> JPY</span><button id="re">edit</button></div>
+  </div>
+
+  <div class="card">
+    <h3>Dining Etiquette</h3>
+    <div class="eb">
+      <div class="et">Fragrance <span class="cr">Critical</span></div>
+      <p>No perfume, cologne, scented oils, or hair products on dinner nights — <em>non-negotiable at every counter on this trip, with particular care before Sushi Nakano, Maeda and Sushi Nihee.</em> Laundry detergents included. The chef's composition relies on guests being able to read aroma; a small oversight here can compromise the entire room.</p>
+    </div>
+    <div class="eb">
+      <div class="et">🍣 At the counter</div>
+      <ul>
+        <li data-em="⏱"><strong>Punctuality is precise.</strong> Omakase meals begin simultaneously for all guests. Arriving late disrupts the chef's timing and cannot be accommodated.</li>
+        <li data-em="💍"><strong>Protect the counter.</strong> Many counters are crafted from a single piece of Hinoki cypress — remove rings, bracelets and watches before sitting.</li>
+        <li data-em="📷"><strong>Photography.</strong> Food only — never the chef, never other guests at the counter.</li>
+        <li data-em="💴"><strong>Cash on departure.</strong> Several venues prefer cash for ancillaries — sake supplements, gratuities, small purchases. Carry roughly <strong>¥80,000</strong> in yen at all times.</li>
+        <li data-em="🙇"><strong>Thank the chef.</strong> A sincere <em>gochisousama deshita</em> is more appreciated than any tip — tipping is not customary in Japan.</li>
+      </ul>
+    </div>
+    <div class="eb">
+      <div class="et">🤝 A note on cancellations</div>
+      <p>Happy Camper's access to these tables is built on years of relationship with individual chefs and owners. <em>Cancellations at this level are treated as serious breaches of trust</em> — once confirmed, every table below is a firm commitment. If anything must change, please flag it to Gerhard at the earliest possible moment.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Travel Notes</h3>
+    <h4>🚄 Getting around</h4>
+    <ul class="nl">
+      <li data-em="📱"><strong>Suica.</strong> Add a Suica card to Apple/Google Wallet — covers subway, bus and train across Tokyo, Kyoto and Osaka. Top up via your linked card.</li>
+      <li data-em="🚅"><strong>Shinkansen.</strong> Tokyo ⇄ Kyoto on the Nozomi takes ~2h 15m. Reserved Green Car seats recommended for the 29 May and 1 June transfers — book via SmartEX (smartex.jp).</li>
+      <li data-em="🚖"><strong>Taxis.</strong> JapanTaxi and GO are the two reliable apps for Tokyo, Kyoto and Osaka — both accept foreign credit cards. Hotel concierges will call a taxi on request.</li>
+      <li data-em="💴"><strong>Cash society.</strong> ATMs at 7-Eleven and Japan Post accept international cards. Several venues prefer cash for ancillaries.</li>
+      <li data-em="📶"><strong>eSIM.</strong> Activate before landing — Airalo, HolaFly or YO all work well. 4G/5G coverage is excellent everywhere on the itinerary.</li>
+      <li data-em="⚡"><strong>Power.</strong> 100 V at 50/60 Hz. Two-pronged sockets. European travellers need a voltage adapter.</li>
+    </ul>
+    <h4>💬 Direct line to Happy Camper</h4>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0;line-height:1.6">A direct WhatsApp line to Gerhard runs throughout the trip (<strong>+81 80 6989 2107</strong>) — the fastest channel for restaurant confirmations, last-minute changes, or anything that needs sorting on the ground. Gerhard also joins the family for dinner on <strong>Fri 29 May at Maeda</strong> and again on <strong>Wed 3 June at J-Free</strong>.</p>
+  </div>
+</section>
+
+<section class="panel" id="p-emergency">
+  <div class="card">
+    <h3>Direct Contacts</h3>
+    <p style="font-size:12px;color:var(--ink-mute);margin:0 0 14px;letter-spacing:.04em">One-tap calling · Available 24 hours</p>
+    <div class="eg">
+      <a class="eb-btn" href="tel:110"><span class="l">🚓 Police</span><span class="v">110</span></a>
+      <a class="eb-btn" href="tel:119"><span class="l">🚑 Ambulance / Fire</span><span class="v">119</span></a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Happy Camper · 24h</h3>
+    <div class="cr"><div><div class="n">⛩ Gerhard</div><div class="r">Happy Camper · Japan line · WhatsApp</div></div><a class="cb" href="tel:+818069892107">Call</a></div>
+    <div class="cr"><div><div class="n">🍱 Tomoko</div><div class="r">Happy Camper · Tokyo office · backup line</div></div><a class="cb alt" href="tel:+819061589006">Call</a></div>
+  </div>
+  <div class="card">
+    <h3>English-speaking hospitals</h3>
+    <div class="cr"><div><div class="n">🏥 St. Luke's International</div><div class="r">Tokyo · Chuo · English staff 24/7</div></div><a class="cb alt" href="https://maps.google.com/?q=St.+Luke%27s+International+Hospital+Tokyo" target="_blank" rel="noopener">Map</a></div>
+    <div class="cr"><div><div class="n">🏥 Tokyo Midtown Medical</div><div class="r">Roppongi · International clinic</div></div><a class="cb alt" href="https://maps.google.com/?q=Tokyo+Midtown+Medical+Center" target="_blank" rel="noopener">Map</a></div>
+    <div class="cr"><div><div class="n">🏥 Japan Baptist Hospital</div><div class="r">Kyoto · English-speaking staff</div></div><a class="cb alt" href="https://maps.google.com/?q=Japan+Baptist+Hospital+Kyoto" target="_blank" rel="noopener">Map</a></div>
+  </div>
+  <div class="card">
+    <h3>Embassies</h3>
+    <div class="cr"><div><div class="n">🇩🇪 German Embassy Tokyo</div><div class="r">+81 3 5791 7700</div></div><a class="cb" href="tel:+81357917700">Call</a></div>
+    <div class="cr"><div><div class="n">🇩🇪 German Consulate Osaka</div><div class="r">+81 6 6440 5070</div></div><a class="cb" href="tel:+81664405070">Call</a></div>
+  </div>
+  <div class="card">
+    <h3>Essential Japanese</h3>
+    <div class="ph"><div class="ja">予約しています</div><div class="ro">Yoyaku shiteimasu</div><div class="en">I have a reservation — useful at the door, under Rotberg</div></div>
+    <div class="ph"><div class="ja">ご馳走様でした</div><div class="ro">Gochisousama deshita</div><div class="en">Thank you for the meal (after eating)</div></div>
+    <div class="ph"><div class="ja">いただきます</div><div class="ro">Itadakimasu</div><div class="en">Thank you for the meal (before eating)</div></div>
+    <div class="ph"><div class="ja">ありがとうございます</div><div class="ro">Arigatou gozaimasu</div><div class="en">Thank you (polite)</div></div>
+    <div class="ph"><div class="ja">すみません</div><div class="ro">Sumimasen</div><div class="en">Excuse me / I'm sorry</div></div>
+    <div class="ph"><div class="ja">英語を話せますか</div><div class="ro">Eigo o hanasemasu ka</div><div class="en">Do you speak English?</div></div>
+    <div class="ph"><div class="ja">助けてください</div><div class="ro">Tasukete kudasai</div><div class="en">Please help me</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="tag">Unlocking Japan, one thoughtful moment at a time.</div>
+  <div>Happy Camper Ltd. · Tokyo · Kyoto · London</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  // [EDIT] TRIP DATA — source of truth: working planning xlsx
+  // status: confirmed | requested | walk-in | self | suggestion | tentative | transfer
+  // gerhardJoins: true → dark "Gerhard joining tonight" callout on that stop
+  const TRIP={
+    fxRate:155,
+    days:[
+      {date:'2026-05-25',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Arrival · Tokyo',stops:[
+        {time:'08:50',period:'morning',title:'Narita Airport (NRT)',type:'arrival',status:'confirmed',locationName:'Narita International Airport',mapsQuery:'Narita International Airport',notes:"Clear immigration and collect baggage. Best transfers into central Tokyo: the Airport Limousine Bus direct to the New Otani (≈100 min, ¥3,200), the Narita Express to Tokyo Station then a short taxi (≈75 min), or a private taxi (≈70–90 min, ¥25–30,000)."},
+        {time:'~11:00',period:'morning',title:'Hotel New Otani Tokyo',type:'hotel',status:'confirmed',locationName:'Hotel New Otani Tokyo, Kioi-cho',mapsQuery:'Hotel New Otani Tokyo',notes:"Check in at the Main Building. The Garden Tower sits within a 400-year-old Japanese garden — one of central Tokyo's most surprising green spaces, worth a quiet walk on arrival."},
+        {time:'Evening',period:'evening',title:'Quiet first evening',type:'free',status:'suggestion',locationName:'Hotel New Otani Tokyo',mapsQuery:'Hotel New Otani Tokyo',notes:"No dinner committed tonight. Light room service or a stroll through the garden if energy permits. Withdraw ¥80,000+ at the 7-Eleven ATM in the hotel basement — many venues this week prefer cash."}
+      ],notes:'Activate your eSIM before landing — coverage is excellent across the country from the moment you exit the aircraft.'},
+
+      {date:'2026-05-26',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nakano',stops:[
+        {time:'~13:00',period:'afternoon',title:'Soba lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo · near the hotel',style:'Soba · Casual',mapsQuery:'soba restaurant Akasaka Tokyo',notes:"A soba lunch near Akasaka or Aoyama sits well before the evening's sushi — light, palate-clean, and unmistakably Japanese. The New Otani concierge has a current list of favourites."},
+        {time:'20:30',period:'evening',title:'Sushi Nakano',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nakano, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nakano Tokyo',notes:"An elegant opening to the Tokyo chapter. Reservation in Dr. Hans-Jörg Rotberg's name — present it at the door. No fragrance. Punctuality essential — the meal begins simultaneously for every guest."}
+      ],notes:"Before Sushi Nakano: no perfume, cologne or scented hair products. Counter likely Hinoki cypress — remove rings, bracelets and watches before sitting."},
+
+      {date:'2026-05-27',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakitori Shinohara',stops:[
+        {time:'~13:00',period:'afternoon',title:'Pizza lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Pizza · Casual',mapsQuery:'Seirinkan pizza Tokyo',notes:"Tokyo's pizza scene is genuinely world-class — Seirinkan in Naka-Meguro is the legendary stop for Neapolitan tradition; Pizza Studio Tamaki nearer Roppongi is excellent and easier to walk in to. No reservations at either."},
+        {time:'Evening',period:'evening',title:'Yakitori Shinohara',type:'meal',status:'requested',locationName:'Yakitori Shinohara, Tokyo',style:'Yakitori · Counter',mapsQuery:'Yakitori Shinohara Tokyo',notes:"One of Tokyo's most respected yakitori counters — chicken from a single farm, charcoal-grilled course by course. Booking still in active pursuit — final time and confirmation will land via WhatsApp from Gerhard before this day. Reservation will be placed in Dr. Hans-Jörg Rotberg's name once confirmed."}
+      ],notes:'Yakitori counters are warm and smoky — dress in something that can carry charcoal aroma home.'},
+
+      {date:'2026-05-28',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakiniku Nakahara',stops:[
+        {time:'~13:00',period:'afternoon',title:'Ramen lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Ramen · Casual',mapsQuery:'ramen restaurant Tokyo',notes:"Tokyo has more outstanding ramen counters than any city in the world. Tsuta in Yoyogi-Uehara remains one of the great shoyu bowls; Afuri's yuzu shio is a lighter classic. Walk in around 13:00 for short queues."},
+        {time:'16:00',period:'afternoon',title:'Optional · forward heavy luggage to Kyoto',type:'logistics',status:'suggestion',locationName:'Hotel New Otani Tokyo',mapsQuery:'Hotel New Otani Tokyo',notes:"If preferred, the concierge can arrange Ta-Q-Bin overnight luggage forwarding directly to The Gate Hotel Kyoto — bags arrive ahead of you on Friday afternoon. Drop bags at the bell desk by 16:00 to make the cut-off."},
+        {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name."}
+      ],notes:'Last full Tokyo day before Kyoto. Pack tonight if not forwarding luggage.'},
+
+      {date:'2026-05-29',city:'Kyoto',coords:{lat:35.0116,lon:135.7681},title:'Tokyo → Kyoto · Maeda',stops:[
+        {time:'~09:00',period:'morning',title:'Nozomi Shinkansen · Tokyo → Kyoto',type:'transfer',status:'transfer',locationName:'Tokyo Station',mapsQuery:'Tokyo Station',notes:"Reserved Green Car seats recommended. Right-hand side gives the Mount Fuji view on a clear day. ~2h 15m. Book via SmartEX (smartex.jp)."},
+        {time:'~12:00',period:'afternoon',title:'The Gate Hotel Kyoto Takasegawa',type:'hotel',status:'confirmed',locationName:'The Gate Hotel Kyoto Takasegawa',mapsQuery:'The Gate Hotel Kyoto Takasegawa',notes:"Check-in on the Takase canal in central Kyoto — an excellent base for Gion, the Kamo River and Nishiki Market, all within a fifteen-minute walk."},
+        {time:'Afternoon',period:'afternoon',title:'Free afternoon in Kyoto',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Gion Kyoto',notes:"A first easy afternoon: a walk through Gion's preserved machiya streets, along the Kamo River, or up to Yasaka Shrine."},
+        {time:'19:00',period:'evening',title:'Maeda',type:'meal',status:'confirmed',covers:'2 covers · possibly 3',locationName:'Maeda, Kyoto',style:'Kyo-ryori · Counter',mapsQuery:'Maeda restaurant Kyoto',gerhardJoins:true,notes:"An exceptional Kyoto counter. Reservation in Dr. Hans-Jörg Rotberg's name. Headcount possibly 3 — please flag any change as early as possible."}
+      ],notes:'Travel light to Kyoto if luggage was forwarded yesterday.'},
+
+      {date:'2026-05-30',city:'Osaka',coords:{lat:34.6937,lon:135.5023},title:'Osaka day · Shabu Shabu',stops:[
+        {time:'Morning',period:'morning',title:'Day trip to Osaka',type:'excursion',status:'suggestion',locationName:'Osaka',mapsQuery:'Osaka Castle',notes:"Osaka is 15 minutes from Kyoto on the Shinkansen, or under an hour on the limited express — both leave frequently from Kyoto Station. The day is naturally built around Osaka's unmistakable food culture."},
+        {time:'~12:30',period:'afternoon',title:'Kuromon Market · street food lunch',type:'meal',status:'suggestion',locationName:'Kuromon Ichiba Market, Osaka',style:'Street food · Walk-in',mapsQuery:'Kuromon Ichiba Market Osaka',notes:"Osaka's historic covered market — sea urchin, wagyu skewers, takoyaki, kushikatsu. Walk-in; graze slowly through several stalls."},
+        {time:'19:30',period:'evening',title:'Shabu Shabu · Osaka',type:'meal',status:'suggestion',locationName:'Osaka · Honmachi or Kitashinchi',style:'Shabu-Shabu · Premium beef',mapsQuery:'shabu shabu restaurant Osaka',notes:"Specific venue still being scoped — Happy Camper is targeting one of Osaka's most considered shabu-shabu counters. Final choice will land via WhatsApp from Gerhard 48 hours prior."},
+        {time:'Late',period:'evening',title:'Return to Kyoto',type:'transfer',status:'transfer',locationName:'Shin-Osaka Station',mapsQuery:'Shin-Osaka Station',notes:'Shinkansen back to Kyoto is fifteen minutes — last departures run past 23:00.'}
+      ],notes:'Comfortable shoes. Osaka in late May is warm and humid; light layers are best.'},
+
+      {date:'2026-05-31',city:'Kyoto',coords:{lat:35.0116,lon:135.7681},title:'Kyoto · Wagyu Oka',stops:[
+        {time:'Morning',period:'morning',title:'A Kyoto morning at your own pace',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Fushimi Inari Shrine',notes:"Fushimi Inari at first light is the quietest and most photogenic moment of the day. Arashiyama and the bamboo grove are best before 09:00. Kinkaku-ji and the Philosopher's Walk pair naturally as a half-day."},
+        {time:'~13:00',period:'afternoon',title:'Kyoto lunch · your choice',type:'meal',status:'suggestion',locationName:'Kyoto',style:'Casual · Neighbourhood',mapsQuery:'restaurant Kyoto',notes:"Kyoto excels at unhurried neighbourhood lunches — karaage, omurice, or a teishoku set. The hotel concierge has a current list of favourites near each major sightseeing area."},
+        {time:'Afternoon',period:'afternoon',title:'Nishiki Market or hotel onsen',type:'free',status:'suggestion',locationName:'Nishiki Market, Kyoto',mapsQuery:'Nishiki Market Kyoto',notes:"Nishiki Market is ten minutes on foot — five blocks of seafood, pickles and tofu. Alternatively, reserve a slot in the hotel's bath facilities and rest before dinner."},
+        {time:'19:00',period:'evening',title:'Wagyu Oka',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Wagyu Oka, Kyoto',style:'Wagyu · Aged beef',mapsQuery:'Oka wagyu Kyoto',notes:"One of the top wagyu restaurants in Kyoto. The chef's aged beef cooking technique is exceptional — rarely seen at this level in Japan, where most premium wagyu is served fresh. Reservation in Dr. Hans-Jörg Rotberg's name."}
+      ],notes:"Oka holds a strict no-cancellation policy — once confirmed, the table is a firm commitment."},
+
+      {date:'2026-06-01',city:'Tokyo',coords:{lat:35.7100,lon:139.7967},title:'Kyoto → Tokyo · Cenci',stops:[
+        {time:'Morning',period:'morning',title:'Final Kyoto morning',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Kyoto',notes:"A short final morning — a quiet shrine, a tea house, a last walk along the canal. The hotel can forward luggage directly to The Gate Hotel Tokyo so you arrive unencumbered."},
+        {time:'~14:00',period:'afternoon',title:'Nozomi Shinkansen · Kyoto → Tokyo',type:'transfer',status:'transfer',locationName:'Kyoto Station',mapsQuery:'Kyoto Station',notes:'Reserved Green Car seats. ~2h 15m to Tokyo Station; The Gate Hotel Kaminarimon is twenty minutes from the station by taxi.'},
+        {time:'~17:00',period:'evening',title:'The Gate Hotel Tokyo Kaminarimon',type:'hotel',status:'confirmed',locationName:'The Gate Hotel Asakusa Kaminarimon, Tokyo',mapsQuery:'The Gate Hotel Kaminarimon Tokyo',notes:'Check-in for the second Tokyo stay. The rooftop terrace looks directly onto Senso-ji and the Skytree — best at dusk.'},
+        {time:'Evening',period:'evening',title:'Cenci',type:'meal',status:'suggestion',locationName:'Cenci, Kyoto',style:'Italian · Michelin one star',mapsQuery:'Cenci Kyoto',notes:"NOTE: Cenci is in Kyoto — listed on this Tokyo day in the working sheet as a suggestion for the family's consideration. The night could be reshaped around dinner in Kyoto before a late Shinkansen, or swapped for a Tokyo equivalent on arrival. Gerhard will confirm direction before this day."}
+      ],notes:"The Cenci entry is a planning suggestion only and needs a decision before this day."},
+
+      {date:'2026-06-02',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nihee',stops:[
+        {time:'Day',period:'morning',title:'Tokyo at leisure',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"A flexible day. Worth considering: Kappabashi for Japanese knives and kitchenware, a teamLab visit in Toyosu, the Nezu Museum and a long lunch in Aoyama, or simply Hibiya Park and the Imperial Palace East Garden."},
+        {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A neighbourhood lunch fitted to wherever the morning ends up.'},
+        {time:'20:00',period:'evening',title:'Sushi Nihee',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nihee, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nihee Tokyo',notes:"A second sushi counter — deliberately different in style and rhythm from Sushi Nakano. Reservation in Dr. Hans-Jörg Rotberg's name. The hotel can arrange a taxi 30 minutes before the seating."}
+      ],notes:'No perfume, cologne or scented hair products before Sushi Nihee. The counter is small and intimate.'},
+
+      {date:'2026-06-03',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · J-Free',stops:[
+        {time:'Day',period:'morning',title:'Final full day · Tokyo',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"The last full day in Japan. A natural day for any final souvenir shopping in Aoyama or Ginza, a quiet temple visit, a return to a favourite from earlier in the week, or simply a long unhurried morning at the hotel."},
+        {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A relaxed final-day lunch.'},
+        {time:'Afternoon',period:'afternoon',title:'Pack and final preparations',type:'free',status:'suggestion',locationName:'Hotel',mapsQuery:'Tokyo',notes:'A quiet afternoon to pack and reset before the final dinner.'},
+        {time:'20:15',period:'evening',title:'J-Free',type:'meal',status:'confirmed',covers:'3 covers',locationName:'J-Free, Tokyo',style:'Counter · Closing dinner',mapsQuery:'J-Free restaurant Tokyo',gerhardJoins:true,notes:"A fitting close to the Japan chapter. Reservation in Dr. Hans-Jörg Rotberg's name · 3 covers booked."}
+      ],notes:'Pack tonight after dinner. The morning transfer to Haneda is unhurried but starts before peak traffic.'},
+
+      {date:'2026-06-04',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Departure · Haneda',stops:[
+        {time:'~09:00',period:'morning',title:'Transfer to Haneda Airport',type:'transfer',status:'transfer',locationName:'Hotel · Tokyo',mapsQuery:'Haneda Airport',notes:'Hotel taxi recommended — approximately 30–45 minutes from central Tokyo depending on traffic. The Airport Limousine Bus is the slower but reliable alternative.'},
+        {time:'11:45',period:'morning',title:'Haneda Airport (HND)',type:'departure',status:'confirmed',locationName:'Haneda Airport',mapsQuery:'Haneda Airport',notes:'Outbound departure. Closing thank you from the Happy Camper team — gochisousama deshita.'}
+      ],notes:'Confirm exact transfer time with Gerhard 24 hours prior.'}
+    ]
+  };
+
+  const SL={confirmed:'Confirmed',requested:'Requested','walk-in':'Walk-in',self:'Self-booked',suggestion:'Suggestion',tentative:'Tentative',transfer:'Transfer'};
+  const $=(s,c=document)=>c.querySelector(s);
+  const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
+  const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const parseISO=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d))};
+  const fmtDate=s=>{const d=parseISO(s);return `${DN[d.getUTCDay()]} ${d.getUTCDate()} ${MN[d.getUTCMonth()]}`};
+  const tokyoDate=(n=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(n);
+  function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1700)}
+
+  function startClock(){
+    const t=$('#ct'),l=$('#cl');
+    function tick(){
+      const n=new Date();
+      t.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false}).format(n);
+      const today=tokyoDate(n),idx=TRIP.days.findIndex(d=>d.date===today);
+      l.textContent=idx!==-1?`JST · Day ${idx+1}`:'JST';
+    }
+    tick();setInterval(tick,30000);
+  }
+
+  function setupTabs(){
+    const tabs=$$('.tab'),panels={itinerary:$('#p-itinerary'),utilities:$('#p-utilities'),emergency:$('#p-emergency')};
+    tabs.forEach(t=>{
+      t.addEventListener('click',()=>{
+        const k=t.dataset.tab;
+        tabs.forEach(x=>x.setAttribute('aria-selected',x===t?'true':'false'));
+        Object.entries(panels).forEach(([n,p])=>p.classList.toggle('active',n===k));
+        window.scrollTo({top:0,behavior:'smooth'});
+      });
+    });
+  }
+
+  const mapsUrl=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+  const dirUrl=q=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}&travelmode=transit`;
+  function copy(addr){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(()=>toast('Copied'),()=>toast('Could not copy'));
+    }else{
+      const ta=document.createElement('textarea');ta.value=addr;ta.style.position='fixed';ta.style.opacity='0';
+      document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('Copied');}catch(e){toast('Could not copy');}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function stopHTML(s){
+    const st=s.status||'suggestion';
+    const cov=s.covers?`<span class="b tentative">${s.covers}</span>`:'';
+    const sty=s.style?`<div class="st-style">${s.style}</div>`:'';
+    const nt=s.notes?`<p class="st-notes">${s.notes}</p>`:'';
+    const mq=s.mapsQuery||s.locationName||'';
+    const host=s.gerhardJoins?`<div class="host"><div class="hm">G</div><div><span class="hl">At the table</span><span class="ht">Gerhard joining tonight</span></div></div>`:'';
+    return `<div class="stop">
+      ${s.time?`<div class="st-time">${s.time}</div>`:''}
+      <h4 class="st-title">${s.title}</h4>
+      ${sty}
+      <div class="brow"><span class="b ${st}">${SL[st]||st}</span>${cov}</div>
+      ${nt}
+      ${host}
+      <div class="acts">
+        <a class="act p" href="${mapsUrl(mq)}" target="_blank" rel="noopener">📍 Open in Maps</a>
+        <a class="act" href="${dirUrl(mq)}" target="_blank" rel="noopener">🧭 Navigate</a>
+        <button class="act" data-copy="${encodeURIComponent(s.locationName||mq)}">📋 Copy</button>
+      </div>
+    </div>`;
+  }
+
+  function dayHTML(day,idx,today){
+    const g={morning:[],afternoon:[],evening:[]};
+    day.stops.forEach(s=>{const k=s.period&&g[s.period]?s.period:'morning';g[k].push(s)});
+    const periods=['morning','afternoon','evening'].filter(p=>g[p].length).map(p=>
+      `<div class="slot"><div class="slbl">${p}</div>${g[p].map(stopHTML).join('')}</div>`
+    ).join('');
+    const n=day.notes?`<div class="dnotes"><strong>On the day</strong>${day.notes}</div>`:'';
+    return `<article class="day ${today?'today':''}" data-i="${idx}">
+      <header class="dh" role="button" tabindex="0" aria-expanded="${today?'true':'false'}">
+        <div class="dnum">Day ${String(idx+1).padStart(2,'0')}</div>
+        <div class="dinfo">
+          <div class="ddate">${fmtDate(day.date)}</div>
+          <div class="dtitle"><span class="pill">${day.city}</span>${day.title}</div>
+        </div>
+        <div class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5l4 4 4-4"/></svg></div>
+      </header>
+      <div class="db"><div class="dbi">
+        <div class="wx" data-wx data-lat="${day.coords.lat}" data-lon="${day.coords.lon}" data-date="${day.date}">
+          <span class="i">🌤</span><span class="fb">Loading forecast…</span>
+        </div>
+        ${periods}
+        ${n}
+      </div></div>
+    </article>`;
+  }
+
+  function renderDays(){
+    const list=$('#days'),today=tokyoDate();
+    list.innerHTML=TRIP.days.map((d,i)=>dayHTML(d,i,d.date===today)).join('');
+    const idx=TRIP.days.findIndex(d=>d.date===today);
+    $$('.day',list).forEach((c,i)=>{
+      if(i===idx||(idx===-1&&i===0)){
+        c.setAttribute('open','');
+        c.querySelector('.dh').setAttribute('aria-expanded','true');
+      }
+    });
+    $$('.dh',list).forEach(h=>{
+      const tog=()=>{
+        const c=h.parentElement,o=c.hasAttribute('open');
+        if(o){c.removeAttribute('open');h.setAttribute('aria-expanded','false');}
+        else{c.setAttribute('open','');h.setAttribute('aria-expanded','true');fetchWx(c);}
+      };
+      h.addEventListener('click',tog);
+      h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+    });
+    $$('[data-copy]',list).forEach(b=>b.addEventListener('click',()=>copy(decodeURIComponent(b.dataset.copy))));
+    $$('.day[open]',list).forEach(fetchWx);
+  }
+
+  // Weather via Open-Meteo (no API key) — [EDIT] swap provider here if needed
+  function wxIcon(c){
+    if(c===0)return'☀️';if([1,2].includes(c))return'🌤';if(c===3)return'☁️';
+    if([45,48].includes(c))return'🌫';if([51,53,55,56,57].includes(c))return'🌦';
+    if([61,63,65,66,67,80,81,82].includes(c))return'🌧';
+    if([71,73,75,77,85,86].includes(c))return'🌨';if([95,96,99].includes(c))return'⛈';
+    return'🌤';
+  }
+  function wxDesc(c){
+    if(c===0)return'Clear';if([1,2].includes(c))return'Partly cloudy';if(c===3)return'Overcast';
+    if([45,48].includes(c))return'Fog';if([51,53,55].includes(c))return'Drizzle';
+    if([61,63,65].includes(c))return'Rain';if([80,81,82].includes(c))return'Showers';
+    if([95,96,99].includes(c))return'Thunderstorm';return'—';
+  }
+  function fetchWx(card){
+    const r=card.querySelector('[data-wx]');
+    if(!r||r.dataset.loaded==='1')return;
+    r.dataset.loaded='1';
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${r.dataset.lat}&longitude=${r.dataset.lon}&daily=weathercode,temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=${r.dataset.date}&end_date=${r.dataset.date}`;
+    fetch(u).then(x=>x.ok?x.json():Promise.reject()).then(j=>{
+      const d=j&&j.daily;
+      if(!d||!d.time||!d.time.length){r.innerHTML=`<span class="i">🌸</span><span class="fb">Forecast available closer to the day · late May Tokyo typically 18–24°C</span>`;return;}
+      const tmin=d.temperature_2m_min[0],tmax=d.temperature_2m_max[0],pr=d.precipitation_probability_max?d.precipitation_probability_max[0]:0;
+      r.innerHTML=`<span class="i">${wxIcon(d.weathercode[0])}</span><span class="tp">${Math.round(tmin)}°<span class="sp">/</span>${Math.round(tmax)}°</span><span class="ds">${wxDesc(d.weathercode[0])}</span><span class="rn">💧 ${Math.round(pr)}%</span>`;
+    }).catch(()=>{
+      r.innerHTML=`<span class="i">🌸</span><span class="fb">Forecast available closer to the day</span>`;
+    });
+  }
+
+  function setupFx(){
+    const j=$('#jpy'),u=$('#usd'),rd=$('#rt'),eb=$('#re');
+    let rate=TRIP.fxRate,last='jpy';
+    rd.textContent=rate;
+    function calc(){
+      if(last==='jpy'){u.value=((parseFloat(j.value)||0)/rate).toFixed(2);}
+      else{j.value=Math.round((parseFloat(u.value)||0)*rate);}
+    }
+    j.addEventListener('input',()=>{last='jpy';calc();});
+    u.addEventListener('input',()=>{last='usd';calc();});
+    eb.addEventListener('click',()=>{
+      const v=prompt('JPY per 1 USD',rate);
+      if(v===null)return;
+      const n=parseFloat(v);
+      if(!isNaN(n)&&n>0){rate=n;rd.textContent=rate;calc();toast('Rate updated');}
+    });
+    calc();
+  }
+
+  function buildTables(){
+    const t=$('#tables');if(!t)return;
+    const seen=new Set(),rows=[];
+    TRIP.days.forEach(d=>{
+      d.stops.forEach(s=>{
+        if(s.type!=='meal'||!s.title)return;
+        if(s.status==='suggestion'&&!s.covers)return;
+        const k=s.title+'|'+d.date;if(seen.has(k))return;seen.add(k);
+        rows.push({...s,date:d.date,city:d.city});
+      });
+    });
+    t.innerHTML=rows.map(r=>{
+      const dt=parseISO(r.date);
+      const dl=`${dt.getUTCDate()} ${MN[dt.getUTCMonth()].slice(0,3)} · ${r.time||''}`.trim();
+      const sty=r.style?` · ${r.style}`:'';
+      const stxt=SL[r.status]||r.status;
+      const ptxt=r.covers?`${stxt} · ${r.covers}`:stxt;
+      const gj=r.gerhardJoins?` <span class="gj">· Gerhard joins</span>`:'';
+      return `<div class="tr"><div><div class="n">${r.title}${gj}</div><div class="m">${dl} · ${r.city}${sty}</div></div><span class="cp ${r.status}">${ptxt}</span></div>`;
+    }).join('');
+  }
+
+  function init(){startClock();setupTabs();renderDays();setupFx();buildTables();}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+</body>
+</html>
