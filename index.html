@@ -205,76 +205,55 @@ main{max-width:720px;margin:0 auto;padding:0 16px 80px}
 footer{padding:40px 16px 50px;text-align:center;font-size:12px;color:var(--ink-mute);border-top:1px solid var(--line);margin-top:30px}
 footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--gold);margin-bottom:8px}
 
-.dh-intro{font-size:13px;color:var(--ink-soft);margin:-6px 0 16px;padding:12px 14px;background:var(--paper-warm);border-radius:var(--rad-sm);border-left:2px solid var(--gold);line-height:1.55;font-style:italic;font-family:var(--serif);font-size:14.5px}
+/* ─────────────────────────────────────────────────────────
+   DISCOVER TAB — KHOA TEMPLATE (PORTED VERBATIM)
+   --------------------------------------------------------
+   This block is the reusable Discover tab from the Khoa
+   build. Drop into any HCI site and feed it the DISCOVER
+   data structure. Do not modify when porting.
+   ───────────────────────────────────────────────────────── */
+.gold-lt-bg{background:#FBF5E6}
+.disc-banner{background:linear-gradient(135deg,#0a1733 0%,#0f1f3d 55%,#04111F 100%);border-radius:var(--rad);padding:22px 20px 18px;margin-bottom:14px;color:#fff;position:relative;overflow:hidden}
+.disc-banner::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E") repeat}
+.disc-banner h2{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:.8px;margin-bottom:4px;position:relative}
+.disc-banner p{font-size:12px;opacity:.65;position:relative;margin:0}
 
-/* Featured external list — the Scherrer card */
-.feat{
-  background:linear-gradient(180deg,#0a1733 0%,#142647 100%);
-  color:#f3eee0;
-  border-radius:var(--rad);
-  padding:24px 22px;
-  margin-bottom:20px;
-  box-shadow:var(--sh-md);
-  position:relative;
-  overflow:hidden;
-  border:1px solid rgba(244,229,191,.12);
-}
-.feat::before{
-  content:'';
-  position:absolute;
-  top:-40px;right:-40px;
-  width:160px;height:160px;
-  background:radial-gradient(circle,rgba(201,165,92,.18) 0%,transparent 70%);
-  pointer-events:none;
-}
-.feat .lbl{
-  font-size:10px;letter-spacing:.28em;text-transform:uppercase;
-  color:var(--gold-soft);font-weight:600;
-  margin-bottom:14px;
-  display:flex;align-items:center;gap:8px;
-}
-.feat .lbl::before{content:'';width:18px;height:1px;background:var(--gold-soft)}
-.feat h3.ft{
-  font-family:var(--serif);font-size:30px;font-weight:500;
-  line-height:1.1;margin:0 0 4px;letter-spacing:-.01em;
-  color:#f3eee0;
-}
-.feat .by{
-  font-family:var(--serif);font-style:italic;font-size:16px;
-  color:var(--gold-soft);margin-bottom:14px;
-}
-.feat .by .copy{font-size:11px;font-style:normal;letter-spacing:.06em;opacity:.7;margin-right:4px;font-family:var(--sans)}
-.feat p{
-  font-size:13.5px;line-height:1.6;color:rgba(243,238,224,.78);
-  margin:0 0 18px;max-width:90%;
-}
-.feat .cta{
-  display:inline-flex;align-items:center;gap:8px;
-  background:var(--gold);color:var(--ink);
-  padding:11px 18px;border-radius:99px;
-  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
-  min-height:42px;
-}
-.feat .cta:active{background:var(--gold-soft)}
-.feat .tip{
-  margin-top:14px;
-  font-size:12px;color:rgba(243,238,224,.55);
-  font-style:italic;font-family:var(--serif);font-size:13.5px;
-  display:flex;align-items:flex-start;gap:8px;
-}
-.feat .tip::before{content:'◆';color:var(--gold-soft);font-style:normal;font-size:9px;margin-top:4px}
+/* City selector pills */
+.disc-city-bar{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.disc-city-bar::-webkit-scrollbar{display:none}
+.disc-city-pill{flex-shrink:0;background:var(--card);border:1px solid var(--line);color:var(--ink-soft);padding:9px 16px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,border-color .15s}
+.disc-city-pill:active{background:var(--paper-warm)}
+.disc-city-pill.active{background:var(--ink);color:#f3eee0;border-color:var(--ink)}
 
-.disc-city{font-family:var(--serif);font-size:30px;font-weight:500;margin:0 0 2px;letter-spacing:-.01em;line-height:1}
-.disc-city-sub{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-mute);margin-bottom:20px}
-.disc-cat{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:24px 0 2px;font-weight:600;padding-left:14px;position:relative}
-.disc-cat:first-of-type{margin-top:8px}
-.disc-cat::before{content:'';position:absolute;left:0;top:50%;width:8px;height:1px;background:var(--gold)}
-.disc-item{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line-soft);color:var(--ink);transition:background .15s;min-height:44px}
-.disc-item:first-of-type{border-top:0}
-.disc-cat + .disc-item{border-top:0}
-.disc-item:active{background:var(--paper-warm)}
-.disc-item .t{flex:1;font-family:var(--serif);font-size:16.5px;line-height:1.3;font-weight:500}
-.disc-item .ar{color:var(--gold);font-size:12px;flex-shrink:0;opacity:.55;letter-spacing:.04em}
+/* Editor's Reference / Scherrer & Rivera cards */
+.disc-scherrer{background:linear-gradient(180deg,#0a1733 0%,#142647 100%);color:#f3eee0;border-radius:var(--rad);padding:22px 20px 20px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid rgba(176,124,34,.2)}
+.disc-scherrer::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,rgba(176,124,34,.2) 0%,transparent 70%);pointer-events:none}
+.disc-scherrer-label{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px;position:relative}
+.disc-scherrer-label::before{content:'';width:16px;height:1px;background:var(--gold)}
+.disc-scherrer-title{font-family:var(--serif);font-size:26px;font-weight:400;letter-spacing:-.01em;margin:0 0 4px;color:#f3eee0;position:relative}
+.disc-scherrer-by{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold);margin-bottom:14px;position:relative}
+.disc-scherrer-by .copy{font-size:11px;font-style:normal;letter-spacing:.06em;opacity:.7;margin-right:4px;font-family:var(--sans)}
+.disc-scherrer-p{font-size:13px;line-height:1.6;color:rgba(243,238,224,.78);margin:0 0 16px;position:relative}
+.disc-scherrer-cta{display:inline-flex;align-items:center;gap:6px;background:var(--gold);color:var(--ink);padding:10px 18px;border-radius:99px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;text-decoration:none;position:relative}
+.disc-scherrer-cta:active{opacity:.85}
+.disc-scherrer-ig{display:inline-flex;align-items:center;gap:5px;padding:9px 14px;border-radius:99px;font-size:11.5px;font-weight:600;letter-spacing:.05em;color:#f3eee0;border:1px solid rgba(244,229,191,.3);text-decoration:none;transition:background .15s;margin-top:2px}
+.disc-scherrer-ig:active{background:rgba(255,255,255,.1)}
+.disc-scherrer-tip{margin-top:14px;font-size:12.5px;color:rgba(243,238,224,.55);font-style:italic;font-family:var(--serif);line-height:1.55;position:relative;padding-left:12px;border-left:1px solid rgba(176,124,34,.3)}
+
+/* Category cards (Sightseeing / Activities / Shopping) */
+.disc-note{font-size:12px;color:var(--ink-soft);font-style:italic;line-height:1.55;margin-bottom:10px;padding:8px 12px;background:#FBF5E6;border-radius:8px;border-left:2px solid rgba(176,124,34,.4)}
+.disc-card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin-bottom:12px;overflow:hidden;box-shadow:var(--sh-sm)}
+.disc-card-head{padding:14px 18px 10px;border-bottom:1px solid var(--line-soft)}
+.disc-card-head-title{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink)}
+.disc-card-body{padding:8px 12px 12px}
+.disc-item{display:flex;align-items:center;gap:12px;padding:10px 10px;background:var(--paper-warm);border-radius:10px;margin-bottom:6px;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .15s;border:1px solid var(--line-soft)}
+.disc-item:last-child{margin-bottom:0}
+.disc-item:active{background:var(--line-soft)}
+.disc-item-info{flex:1;min-width:0}
+.disc-item-name{font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.25}
+.disc-item-sub{font-size:11px;color:var(--ink-mute);margin-top:2px;font-style:italic}
+.disc-arrow{font-size:16px;color:var(--gold);flex-shrink:0;opacity:.8}
+/* ── END DISCOVER TAB ── */
 
 .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#f3eee0;padding:10px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;box-shadow:var(--sh-lg)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -330,24 +309,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 </section>
 
 <section class="panel" id="p-discover">
-  <div class="hero" style="padding:32px 4px 22px">
-    <div class="eyebrow">Beyond the Programme</div>
-    <h1 class="h-title" style="font-size:clamp(40px,11vw,60px)">Discover</h1>
-    <div class="h-cities"><em>Sightseeing · Activities · Shopping</em></div>
-    <div class="h-rule"></div>
-    <div class="dh-intro">A curated set of open suggestions to weave into free hours. Each entry opens directly in Google Maps — tap any line. Nothing here is booked; flag anything you'd like Gerhard to arrange.</div>
-  </div>
-
-  <div class="feat" role="article">
-    <div class="lbl">Editor's Reference</div>
-    <h3 class="ft">The Ultimate Shopping List</h3>
-    <div class="by"><span class="copy">©</span>John Scherrer</div>
-    <p>An extraordinary, hand-built Google Map of Japan's most considered shops — vintage, design, denim, ceramics, kitchenware, craft. The single best on-the-ground reference for serious shopping in Tokyo, Kyoto and beyond.</p>
-    <a class="cta" href="https://maps.app.goo.gl/y5dzkZR4L56yY3po8?g_st=i" target="_blank" rel="noopener">Open the Map →</a>
-    <div class="tip">Most powerful when used alongside your live location — open the map and look for nearby pins wherever the afternoon ends up.</div>
-  </div>
-
-  <div id="discover-list"></div>
+  <div id="discover-content"></div>
 </section>
 
 <section class="panel" id="p-utilities">
@@ -541,78 +503,285 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 
   const SL={confirmed:'Confirmed',requested:'Requested','walk-in':'Walk-in',self:'Self-booked',suggestion:'Suggestion',tentative:'Tentative',transfer:'Transfer'};
 
-  // [EDIT] DISCOVER — open suggestions surfaced in the Discover tab.
-  // Each item is [title, google-maps-query]. The query opens in Google Maps directly.
+  // [EDIT] DISCOVER — 4 cities × 3 categories × 20 items each (240 total).
+  // Structure matches the Khoa template verbatim: each city is an array of
+  // {cat, items:[[name, google-maps-query, optional-sub]]} sections.
+  // Sourced from the HCI_Activities_Resources.xlsx working sheet.
   const DISCOVER={
-    'Tokyo':{
-      sub:'Suggestions for free hours in the capital',
-      Sightseeing:[
-        ['Senso-ji + Asakusa backstreets','Senso-ji Temple Asakusa Tokyo'],
-        ['Meiji Shrine + Yoyogi Park walk','Meiji Shrine Tokyo'],
-        ['teamLab Borderless','teamLab Borderless Azabudai Hills Tokyo'],
-        ['teamLab Planets TOKYO','teamLab Planets Toyosu Tokyo'],
-        ['Tokyo Tower at sunset','Tokyo Tower'],
-        ['Shibuya Scramble Crossing + rooftop views','Shibuya Scramble Crossing'],
-        ['Toyosu Market — dawn fish atmosphere','Toyosu Fish Market Tokyo'],
-        ['Imperial Palace East Gardens','Imperial Palace East Garden Tokyo'],
-        ['Daikanyama + Nakameguro canal walk','Meguro River Nakameguro Tokyo']
-      ],
-      Activities:[
-        ['Private sushi-making class','sushi making class Tokyo'],
-        ['Knife shopping + sharpening in Kappabashi','Kappabashi knife street Tokyo'],
-        ['Tea ceremony in a modern Tokyo setting','tea ceremony Tokyo'],
-        ['Cocktail omakase at Bar Benfiddich','Bar Benfiddich Shinjuku Tokyo'],
-        ['Vinyl listening bars in Shibuya / Ebisu','vinyl bar Shibuya Tokyo'],
-        ['Architecture tour — Omotesando, Aoyama, Azabudai','Omotesando architecture Tokyo'],
-        ['Private art / gallery tour','contemporary art gallery Tokyo'],
-        ['Day trip to Kamakura — temples + ocean','Kamakura Japan']
-      ],
-      Shopping:[
-        ['Ginza luxury — Japanese craftsmanship focus','Ginza Tokyo shopping'],
-        ['Isetan Shinjuku depachika food floor','Isetan Shinjuku'],
-        ['Kappabashi kitchen town','Kappabashi Tokyo'],
-        ['Nakameguro lifestyle boutiques','Nakameguro Tokyo shopping'],
-        ['Aesop · Visvim · Kapital · Beams Japan','Beams Japan Shinjuku'],
-        ['Vintage watches at Nakano Broadway','Nakano Broadway Tokyo'],
-        ['Stationery at Itoya Ginza','Itoya Ginza Tokyo'],
-        ['Japanese denim — Daikanyama / Harajuku','Kapital Ebisu Tokyo']
-      ]
-    },
-    'Kyoto · Osaka':{
-      sub:'Suggestions across the Kansai chapter',
-      Sightseeing:[
-        ['Fushimi Inari Taisha — early morning','Fushimi Inari Taisha Kyoto'],
-        ['Kinkaku-ji','Kinkaku-ji Kyoto'],
-        ['Kiyomizu-dera at sunset into Gion','Kiyomizu-dera Kyoto'],
-        ['teamLab Biovortex Kyoto','teamLab Biovortex Kyoto'],
-        ["Philosopher's Path — bicycle stroll",'Philosophers Path Kyoto'],
-        ['Arashiyama bamboo grove + river','Arashiyama Bamboo Grove Kyoto'],
-        ['Osaka Castle','Osaka Castle'],
-        ['Dotonbori at night — food & energy','Dotonbori Osaka'],
-        ['Nara half-day — temples & deer','Nara Park Japan']
-      ],
-      Activities:[
-        ['Tea ceremony in a Kyoto townhouse','tea ceremony machiya Kyoto'],
-        ['Wagashi-making workshop','wagashi making class Kyoto'],
-        ['Private sake tasting in Fushimi','Fushimi sake brewery Kyoto'],
-        ['Kimono dressing + photography','kimono rental Kyoto'],
-        ['Contemporary ceramic + gallery visits','ceramic gallery Kyoto'],
-        ['Riverboat on the Hozugawa River','Hozugawa River boat ride'],
-        ['Osaka street-food crawl','Dotonbori street food Osaka'],
-        ['Private Zen meditation session','Zen meditation Kyoto temple']
-      ],
-      Shopping:[
-        ['Kyoto ceramics & lacquerware','Kyoto ceramics Teramachi'],
-        ['Japanese incense shops in Kyoto','Shoyeido Kyoto incense'],
-        ['Antiques around Shinmonzen','Shinmonzen Kyoto antiques'],
-        ["Knife stores in Osaka's Doguyasuji",'Doguyasuji Osaka'],
-        ['Matcha & tea boutiques in Uji','Uji matcha tea'],
-        ['High-end secondhand luxury in Osaka','secondhand luxury Osaka'],
-        ['Kyoto handmade paper & stationery','Kamiji Kakimoto Kyoto'],
-        ['Japanese crafts at Kyoto Handicraft Center','Kyoto Handicraft Center']
-      ]
-    }
+    Tokyo:[
+      {cat:'Sightseeing',items:[
+        ['Senso-ji Temple','Senso-ji Temple Asakusa Tokyo',"Tokyo's oldest and most famous Buddhist temple · Asakusa"],
+        ['Meiji Shrine','Meiji Shrine Shibuya Tokyo','Major Shinto shrine in Yoyogi forest'],
+        ['Imperial Palace East Gardens','Imperial Palace East Garden Tokyo','Pre-book the inner gardens for a deeper visit'],
+        ['Nezu Museum','Nezu Museum Aoyama Tokyo','Japanese + East Asian art in a Kengo Kuma building'],
+        ['Mori Art Museum','Mori Art Museum Roppongi Hills Tokyo','Contemporary art · Roppongi Hills, Minato'],
+        ['Yayoi Kusama Museum','Yayoi Kusama Museum Shinjuku Tokyo','Advance tickets essential'],
+        ['teamLab Borderless','teamLab Borderless Azabudai Hills Tokyo','Immersive digital art at Azabudai Hills'],
+        ['teamLab Planets TOKYO','teamLab Planets Toyosu Tokyo','Water, light, colour · Toyosu waterfront'],
+        ['Tokyo Skytree','Tokyo Skytree Observation Deck',"At 634m, Japan's tallest structure · 350m and 450m decks"],
+        ['Tokyo Tower at sunset','Tokyo Tower Minato','The classic Tokyo silhouette at golden hour'],
+        ['Shibuya Scramble Crossing','Shibuya Scramble Crossing',"The world's busiest crossing · rooftop views from above"],
+        ['Toyosu Market','Toyosu Fish Market Tokyo',"Dawn fish market — successor to Tsukiji's inner market"],
+        ['Hama-Rikyu Gardens','Hama-Rikyu Gardens Tokyo','Edo-period garden with tidal ponds and teahouses'],
+        ['Shinjuku Gyoen','Shinjuku Gyoen National Garden','Japanese, French and English gardens in one'],
+        ['Meiji Jingu Gaien','Meiji Jingu Gaien Tokyo','Famous ginkgo tree avenue'],
+        ['Nezu Shrine','Nezu Shrine Bunkyo Tokyo','Azalea garden + traditional torii path'],
+        ['Hie Shrine','Hie Shrine Akasaka Tokyo','Red torii gates · Akasaka'],
+        ['Asakusa backstreets','Asakusa Nakamise Street Tokyo','Nakamise and the lanes behind Senso-ji'],
+        ['Nakameguro canal walk','Meguro River Nakameguro Tokyo','Riverside cherry trees, boutiques, coffee'],
+        ['Kyu Asakura House','Kyu Asakura House Daikanyama','Preserved 1919 traditional residence']
+      ]},
+      {cat:'Activities',items:[
+        ['Sakurai Tea Experience','Sakurai Tea Experience Tokyo','Modern sado · 8-seat counter · 30 green teas'],
+        ['Tea ceremony in a traditional setting','tea ceremony Tokyo','Private sessions arranged via concierge'],
+        ['Private sushi-making class','sushi making class Tokyo','Hands-on, English-friendly'],
+        ['Kuge Crafts — kintsugi workshop','Kuge Crafts Shin-Koenji Tokyo','Pottery mended with gold-dusted lacquer'],
+        ['Knife shopping in Kappabashi','Kappabashi knife street Tokyo','Sharpening workshops available'],
+        ['Sumo morning practice (keiko) visit','sumo stable visit Tokyo','Strict protocol · arranged in advance'],
+        ['Kabuki at Kabukiza','Kabukiza Theatre Ginza Tokyo','Single-act tickets available'],
+        ['Architecture tour — Omotesando + Aoyama','Omotesando architecture Tokyo','Ando, SANAA, Ito, Kuma in one walk'],
+        ['Azabudai Hills — Heatherwick + teamLab','Azabudai Hills Tokyo',"Tokyo's newest mega-development"],
+        ['Bar Benfiddich — cocktail omakase','Bar Benfiddich Shinjuku Tokyo','Herbal cocktail counter'],
+        ['Tokyo Confidential — refined cocktails','Tokyo Confidential bar Tokyo','Hidden, low-lit, exceptional'],
+        ['Sakurai-style vinyl listening bars','vinyl bar Shibuya Tokyo','Shibuya and Ebisu specialist bars'],
+        ['Tokyo Bay sunset cruise','Tokyo Bay cruise Symphony','Symphony or Cruise Club Tokyo · private charter'],
+        ['Sento — traditional public bath','Kosugiyu Harajuku Harakado','Modern sento at Tokyu Plaza Harajuku'],
+        ['Imperial Palace bicycle Sunday','Imperial Palace cycling Tokyo','Inner roads close to traffic Sundays'],
+        ['Day trip to Kamakura','Kamakura Japan','Temples and ocean · ~1 hour from Tokyo'],
+        ['Day trip to Nikko','Nikko Toshogu Shrine','UNESCO shrines · ~2 hours by Shinkansen'],
+        ['Kawagoe — Little Edo','Kawagoe Kurazukuri Street','30 min from Tokyo · preserved Edo townscape'],
+        ['Hakone onsen + Open Air Museum','Hakone Open Air Museum','Day trip · hot springs and sculpture'],
+        ['Mt Fuji clear-day excursion','Lake Kawaguchiko Mt Fuji','Best in autumn and winter']
+      ]},
+      {cat:'Shopping',items:[
+        ['Ginza — luxury craftsmanship','Ginza Tokyo shopping','High-end fashion, jewellery, cosmetics'],
+        ['Isetan Shinjuku — depachika','Isetan Shinjuku',"Tokyo's best department store food floor"],
+        ['Itoya Ginza — stationery','Itoya Ginza Tokyo','Nine floors of paper, pens, ink'],
+        ['Kappabashi Kitchen Town','Kappabashi Tokyo','Knives, kitchenware, ceramics'],
+        ['Omotesando boutiques','Omotesando Tokyo shopping','Designer flagships and cafés'],
+        ['Daikanyama T-Site','Daikanyama T-Site Tokyo','Tsutaya Books · the great Tokyo bookstore'],
+        ['Nakameguro lifestyle boutiques','Nakameguro Tokyo shopping','Independent, design-led, by the canal'],
+        ['Beams Japan — Shinjuku flagship','Beams Japan Shinjuku','Best Japan-made selection under one roof'],
+        ['Visvim — Tokyo flagships','Visvim Daikanyama Tokyo','Hiroki Nakamura · Americana craft'],
+        ['Kapital — Ebisu / Daikanyama','Kapital Ebisu Tokyo','Indigo and craft denim'],
+        ['Nakano Broadway — vintage watches','Nakano Broadway Tokyo','Multi-floor arcade · niche collectors'],
+        ['Oedo Antique Market','Oedo Antique Market Tokyo','1st and 3rd Sundays · Tokyo International Forum'],
+        ['Amore Vintage — Omotesando','Amore Vintage Omotesando Tokyo','Hermès and Chanel vintage'],
+        ['Hedy Daikanyama','Hedy Daikanyama','Designer handbags and vintage jewellery'],
+        ['Komehyo — Ginza / Shinjuku','Komehyo Ginza','Japan\'s largest pre-owned luxury'],
+        ['SOLAKZADE — Omotesando','SOLAKZADE Omotesando','Curated vintage eyewear'],
+        ['Nihonbashi — traditional crafts','Nihonbashi Tokyo','Mitsukoshi flagship + heritage stores'],
+        ['Harajuku — Cat Street','Harajuku Cat Street Tokyo','Streetwear, boutiques, cafés'],
+        ['Nakamise Shopping Street','Nakamise Shopping Street Asakusa','Traditional souvenirs at Senso-ji'],
+        ['Aoyama — Comme des Garçons + designers','Comme des Garcons Aoyama Tokyo','Japanese fashion at source']
+      ]}
+    ],
+    Kyoto:[
+      {cat:'Sightseeing',items:[
+        ['Fushimi Inari Taisha','Fushimi Inari Taisha Kyoto','At first light to walk the torii in peace'],
+        ['Kinkaku-ji — Golden Pavilion','Kinkaku-ji Kyoto','The classic image of Kyoto'],
+        ['Kiyomizu-dera','Kiyomizu-dera Kyoto','Sunset walk down into Gion afterwards'],
+        ['Ginkaku-ji — Silver Pavilion','Ginkaku-ji Kyoto','Higashiyama · pair with the Philosopher\'s Path'],
+        ['Nijo Castle','Nijo Castle Kyoto','Tokugawa shogunate residence · nightingale floors'],
+        ['Ryoan-ji rock garden','Ryoan-ji Temple Kyoto','The most famous Zen garden in the world'],
+        ['Tofuku-ji Temple','Tofuku-ji Kyoto','Hojo gardens by Shigemori · stunning in autumn'],
+        ['Sanjusangendo Hall','Sanjusangendo Kyoto','1,001 Kannon statues in a long hall'],
+        ['Heian Shrine + garden','Heian Shrine Kyoto','Vermillion shrine · vast strolling garden'],
+        ['Philosopher\'s Path','Philosophers Path Kyoto','Canal-side walk with hundreds of cherry trees'],
+        ['Arashiyama Bamboo Grove','Arashiyama Bamboo Grove Kyoto','Early morning before the crowds'],
+        ['Tenryu-ji Temple','Tenryu-ji Kyoto','UNESCO · Sogenchi pond garden in Arashiyama'],
+        ['Gion district walk','Gion Kyoto','Preserved machiya · maiko spotting at dusk'],
+        ['Pontocho alley','Pontocho Kyoto','Narrow lantern-lit alley along the Kamo River'],
+        ['Kyoto Imperial Palace','Kyoto Imperial Palace','Free entry · former residence of the Emperor'],
+        ['Katsura Imperial Villa','Katsura Imperial Villa Kyoto','17th-century villa · advance booking required'],
+        ['Daitoku-ji sub-temples','Daitoku-ji Kyoto','Rinzai Zen complex · several sub-temples to visit'],
+        ['Kennin-ji — oldest Zen temple','Kennin-ji Kyoto','Gion · dragon ceiling painting'],
+        ['Kyoto National Museum','Kyoto National Museum','Japanese art and cultural artefacts'],
+        ['teamLab Biovortex Kyoto','teamLab Biovortex Kyoto','Immersive digital art experience']
+      ]},
+      {cat:'Activities',items:[
+        ['Tea ceremony in a Kyoto townhouse','tea ceremony machiya Kyoto','Private session in a restored machiya'],
+        ['Wagashi-making workshop','wagashi making class Kyoto','Seasonal Japanese sweets · hands-on'],
+        ['Kaiseki cooking class','kaiseki cooking class Kyoto','One-on-one with a chef · seasonal menu'],
+        ['Calligraphy session','calligraphy class Kyoto','Shodo basics in a traditional studio'],
+        ['Zen meditation (zazen)','zazen meditation Kyoto temple','Morning sessions at participating temples'],
+        ['Sake tasting in Fushimi','Fushimi sake brewery Kyoto','Japan\'s second-largest sake district'],
+        ['Maiko / geiko performance','geiko performance Gion Kyoto','Arranged via introduction'],
+        ['Kimono dressing + photography','kimono rental Kyoto','Half-day in full kimono · photo session'],
+        ['Pottery workshop in Higashiyama','Kyoto pottery workshop','Traditional kiln · pieces shipped after firing'],
+        ['Incense-making at Shoyeido','Shoyeido incense Kyoto','Blend your own under guidance'],
+        ['Kyoto cycling tour','Kyoto bicycle tour','Best way to cover the temple circuit'],
+        ['Hozugawa river boat ride','Hozugawa River boat ride','Scenic descent from Kameoka to Arashiyama'],
+        ['Sagano Romantic Train','Sagano Scenic Railway Kyoto','Open-air train through the valley'],
+        ['Nishijin weaving demonstration','Nishijin Textile Center Kyoto','Live looms · kimono traditions'],
+        ['Garden visit — Saiho-ji moss garden','Saiho-ji Kyoto','Application required by mail in advance'],
+        ['Shojin ryori — Buddhist temple lunch','shojin ryori Kyoto','Vegetarian temple cuisine'],
+        ['Kabuki at Minamiza','Minamiza Theatre Kyoto','When in season'],
+        ['Day trip to Uji','Uji Byodoin matcha','Matcha tea ceremonies + Byodoin temple'],
+        ['Day trip to Hieizan / Enryaku-ji','Enryaku-ji Mount Hiei','UNESCO mountain monastery'],
+        ['Kurama-Kibune ravine walk + onsen','Kurama Kibune Kyoto','Mountain shrine to onsen ryokan']
+      ]},
+      {cat:'Shopping',items:[
+        ['Nishiki Market — "Kyoto\'s kitchen"','Nishiki Market Kyoto','Five blocks of seafood, pickles, tofu'],
+        ['Teramachi covered arcade','Teramachi Kyoto shopping','Ceramics, antiques, traditional crafts'],
+        ['Shinmonzen antique street','Shinmonzen Kyoto','High-end Japanese and Asian antiques'],
+        ['Kyoto Handicraft Center','Kyoto Handicraft Center','One-stop for traditional crafts'],
+        ['Aritsugu — knives','Aritsugu Nishiki Market','Legendary knife maker · since 1560'],
+        ['Ippodo Tea — flagship','Ippodo Tea Kyoto','Heritage matcha and sencha · tasting room'],
+        ['Shoyeido — incense','Shoyeido Kyoto incense','Imperial-court incense maker · since 1705'],
+        ['Kamiji Kakimoto — handmade paper','Kamiji Kakimoto Kyoto','Washi paper · stationery'],
+        ['Kyukyodo — paper & incense','Kyukyodo Kyoto','Historic stationer · since 1663'],
+        ['Kaikado — tea caddies','Kaikado Kyoto','Sixth-generation tin tea caddies'],
+        ['Asahi-do — Kiyomizu ware','Asahi-do Kiyomizu Kyoto','Kyoto pottery near Kiyomizu-dera'],
+        ['Tojiki Kaikan — ceramics','Kyoto Tojiki Kaikan',"Showroom for Kyoto's ceramic artisans"],
+        ['Yojiya — beauty & blotting papers','Yojiya Gion Kyoto','The famous oil-blotting paper'],
+        ['Erizen — kimono','Erizen Kyoto','Heritage kimono house'],
+        ['Daimaru Kyoto — depachika','Daimaru Kyoto','Excellent food basement'],
+        ['Takashimaya Kyoto','Takashimaya Kyoto','Department store with Kansai labels'],
+        ['BAL — Shijo','BAL Kyoto Shijo','Mid-range Japanese + international fashion'],
+        ['Kobo-san flea market','Toji Temple Kobo-san market','21st of each month at Toji Temple'],
+        ['Tenjin-san flea market','Kitano Tenmangu market','25th of each month at Kitano Tenmangu'],
+        ['Aizenkobo — indigo dyeing','Aizenkobo Nishijin Kyoto','Traditional aizome indigo studio']
+      ]}
+    ],
+    Osaka:[
+      {cat:'Sightseeing',items:[
+        ['Osaka Castle','Osaka Castle',"Historic symbol of the city · gardens around"],
+        ['Dotonbori at night','Dotonbori Osaka','Neon, food stalls, the Glico Running Man'],
+        ['Umeda Sky Building','Umeda Sky Building Osaka','Floating Garden Observatory · sunset'],
+        ['Shitennoji Temple','Shitennoji Temple Osaka',"Japan's oldest Buddhist temple, 593 AD"],
+        ['Sumiyoshi Taisha Shrine','Sumiyoshi Taisha Shrine Osaka',"One of Japan's oldest shrines · unique style"],
+        ['Osaka Museum of History','Osaka Museum of History','Interactive exhibits · views over the castle'],
+        ['Nakanoshima — museums island','Nakanoshima Osaka','National Museum of Art · riverside park'],
+        ['National Museum of Art, Osaka','National Museum of Art Osaka','Contemporary art collection'],
+        ['Osaka Aquarium Kaiyukan','Osaka Aquarium Kaiyukan',"One of the world's largest aquariums"],
+        ['Tempozan Ferris Wheel','Tempozan Ferris Wheel Osaka','Bay-area views'],
+        ['Shinsekai + Tsutenkaku','Tsutenkaku Tower Osaka','Nostalgic district · panoramic tower'],
+        ['Hozenji Yokocho','Hozenji Yokocho Osaka','Stone-paved alley · old Osaka atmosphere'],
+        ['Hoshinoyama park views','Mount Rokko Osaka','Day excursion · best panoramic city view'],
+        ['Universal Studios Japan','Universal Studios Japan','Harry Potter and Super Nintendo World'],
+        ['Expo \'70 Commemorative Park','Expo 70 Commemorative Park Osaka','Gardens and the Tower of the Sun'],
+        ['Osaka Bay Area','Osaka Bay Area','Tempozan, port, cruise options'],
+        ['Minoh Park + waterfall','Minoh Park Osaka','Hiking trail · spectacular in autumn'],
+        ['Day trip to Himeji Castle','Himeji Castle','UNESCO · the finest Japanese castle'],
+        ['Day trip to Kobe + beef','Kobe Japan','Harbour, Mount Rokko, Kobe beef'],
+        ['Day trip to Nara','Nara Park Japan','45 minutes by train · Great Buddha + deer']
+      ]},
+      {cat:'Activities',items:[
+        ['Kuromon Ichiba Market food crawl','Kuromon Ichiba Market Osaka','Sea urchin, wagyu, takoyaki, kushikatsu'],
+        ['Dotonbori street-food tour','Dotonbori street food Osaka','Takoyaki, okonomiyaki, kushikatsu'],
+        ['Cooking class — takoyaki & okonomiyaki','okonomiyaki cooking class Osaka','Hands-on Osaka specialities'],
+        ['Whisky tasting at Suntory Yamazaki','Suntory Yamazaki Distillery','Advance booking essential'],
+        ['Sake brewery visit — Itami','Itami sake brewery Osaka',"Birthplace of clear sake"],
+        ['Bunraku puppet theatre','National Bunraku Theatre Osaka','Traditional Japanese puppet drama'],
+        ['Takarazuka Revue','Takarazuka Grand Theater','All-female musical theatre · short trip'],
+        ['Canes & Tales — cocktail bar','Canes Tales Waldorf Astoria Osaka','Hidden bar at the Waldorf · storytelling drinks'],
+        ['Craftroom — precision mixology','Craftroom Osaka Ekimae','Six seats · Ryu Fujii · Asia\'s 50 Best'],
+        ['Bar Bota — Four Seasons rooftop','Bar Bota Four Seasons Osaka','37th floor · Kansai-ingredient cocktails'],
+        ['Pendulum Clock — gin bar','Pendulum Clock Kitashinchi Osaka','Vintage gin specialist · Kitashinchi'],
+        ['Karuda — café-bar hybrid','Karuda Osaka','Espresso martinis and herbal gin'],
+        ['Kitashinchi izakaya crawl','Kitashinchi Osaka','Refined drinking and dining district'],
+        ['Tenma area — local izakaya','Tenma Osaka','Gritty, local, excellent'],
+        ['Cycle tour of the rivers','Osaka cycling tour','Through Nakanoshima and the canals'],
+        ['River cruise — Aqua-liner','Aqua-liner Osaka cruise','Through the heart of the city'],
+        ['Sumo tournament (March)','Osaka Prefectural Gymnasium','Haru basho · annual March tournament'],
+        ['Hanshin Tigers baseball','Koshien Stadium','When in season · Osaka\'s beloved team'],
+        ['Onsen at Spa World','Spa World Osaka','Themed baths from around the world'],
+        ['Half-day to Mt Koya (Koyasan)','Mount Koya Japan','Shingon Buddhist monastery complex']
+      ]},
+      {cat:'Shopping',items:[
+        ['Shinsaibashi-suji arcade','Shinsaibashi-suji Osaka','Long covered arcade · high-end + local'],
+        ['Doguyasuji — knife & kitchenware','Doguyasuji Osaka',"Osaka's equivalent of Kappabashi"],
+        ['Namba Parks','Namba Parks Osaka','Shopping complex with rooftop garden'],
+        ['Tenjinbashi-suji','Tenjinbashi-suji Osaka','Longest shopping street in Japan'],
+        ['Osaka Station City — Grand Front','Grand Front Osaka','Modern complex above Osaka Station'],
+        ['Hankyu Umeda — depachika','Hankyu Umeda',"Among Japan's finest food halls"],
+        ['Daimaru Shinsaibashi — depachika','Daimaru Shinsaibashi Osaka','Restored landmark building'],
+        ['Hep Five — youth fashion','Hep Five Osaka','With the famous red Ferris wheel'],
+        ['Lucua + Lucua 1100','Lucua Osaka','Fashion above Osaka Station'],
+        ['Amerikamura (Ame-mura)','Amerikamura Osaka','Youth culture, vintage, street art'],
+        ['Horie — independent design','Horie Osaka','Boutiques, cafés, design-led streetwear'],
+        ['Nakazakicho — vintage & indie','Nakazakicho Osaka','Retro alleys · indie cafés and galleries'],
+        ['Den Den Town (Nipponbashi)','Den Den Town Osaka',"Osaka's Akihabara · electronics & anime"],
+        ['Komehyo Osaka — pre-owned luxury','Komehyo Osaka','Pre-owned Hermès, Chanel, Louis Vuitton'],
+        ['Loft Umeda','Loft Umeda Osaka','Lifestyle and stationery'],
+        ['Tokyu Hands','Tokyu Hands Umeda Osaka','Everything for the home, in one place'],
+        ['Yodobashi Camera Umeda','Yodobashi Camera Umeda','Electronics flagship'],
+        ['Issey Miyake — Osaka','Issey Miyake Osaka','Japanese designer at source'],
+        ['Wagashi at Tsuruya Hachiman','Tsuruya Hachiman Osaka','Heritage Japanese sweets'],
+        ['Antique Mall — Hankyu Higashidori','Hankyu Higashidori Osaka','Antiques and second-hand on Higashidori']
+      ]}
+    ],
+    Nara:[
+      {cat:'Sightseeing',items:[
+        ['Todai-ji Temple','Todai-ji Temple Nara','Great Buddha (Daibutsu) · UNESCO'],
+        ['Nara Park','Nara Park Japan','Roaming deer · the heart of the visit'],
+        ['Kasuga Taisha Shrine','Kasuga Taisha Shrine Nara','Thousands of stone and bronze lanterns'],
+        ['Kofuku-ji Temple','Kofuku-ji Nara','Five-story pagoda · historic Fujiwara temple'],
+        ['Horyu-ji Temple','Horyu-ji Nara',"World's oldest wooden buildings, 607 AD"],
+        ['Yakushi-ji Temple','Yakushi-ji Nara','Twin pagodas · Buddhist relics'],
+        ['Toshodai-ji Temple','Toshodai-ji Nara','Founded by Chinese monk Ganjin'],
+        ['Naramachi historic district','Naramachi Nara','Preserved merchant houses and shops'],
+        ['Isuien Garden','Isuien Garden Nara','Pond garden · tea house · borrowed scenery'],
+        ['Yoshikien Garden','Yoshikien Garden Nara','Three garden styles in one · free for visitors'],
+        ['Mount Wakakusa','Mount Wakakusa Nara','Hike up for panoramic views over Nara'],
+        ['Kasugayama Primeval Forest','Kasugayama Primeval Forest','Sacred untouched forest behind Kasuga Taisha'],
+        ['Omiwa Shrine','Omiwa Shrine Nara',"Considered Japan's oldest shrine · sacred Mount Miwa"],
+        ['Tamukeyama Hachimangu Shrine','Tamukeyama Hachimangu Nara','Great views from a historic site'],
+        ['Manyo Botanical Garden','Manyo Botanical Garden Nara','300+ plants near Kasuga Taisha'],
+        ['Nigatsu-do Hall (Todai-ji)','Nigatsu-do Todai-ji Nara','Hilltop hall · sweeping view at sunset'],
+        ['Mount Yoshino — cherry blossoms','Mount Yoshino Nara','One of Japan\'s greatest sakura sites'],
+        ['Asuka — ancient Japan','Asuka village Nara',"Birthplace of Japan's earliest state"],
+        ['Hasedera Temple','Hasedera Temple Nara','Mountain temple · famous for hydrangeas and peonies'],
+        ['Murou-ji Temple','Murou-ji Nara',"Five-story pagoda · 'Women's Koyasan'"]
+      ]},
+      {cat:'Activities',items:[
+        ['Feed the Nara deer','Nara Park deer','Buy shika senbei crackers in the park'],
+        ['Kimono rental + walk in Naramachi','Naramachi kimono rental','Old streets in traditional dress'],
+        ['Calligraphy & sutra copying','Todai-ji sutra copying','Traditional shakyo at participating temples'],
+        ['Buddhist meditation session','Nara Zen meditation','At one of the great Nara temples'],
+        ['Sake tasting at Imanishi Seibei brewery','Imanishi Seibei Brewery Nara','Historic Nara sake'],
+        ['Sake tasting at Harushika brewery','Harushika sake brewery Nara','Founded 1884 · in the heart of Nara'],
+        ['Mochi pounding at Nakatanidou','Nakatanidou mochi Nara','Famous high-speed mochi performance'],
+        ['Tea ceremony in a Nara setting','tea ceremony Nara','Sometimes within temple precincts'],
+        ['Pottery workshop — Akahada-yaki','Akahada-yaki pottery Nara','Local Nara pottery tradition'],
+        ['Ink-making workshop','Nara sumi ink','Nara is the historic centre of sumi ink-making'],
+        ['Brush-making workshop','Nara fude brush','Calligraphy brushes made in Nara'],
+        ['Lantern-lit Kasuga Taisha (events)','Kasuga Taisha lantern festival','Mantoro festivals in February and August'],
+        ['Cycling tour of Asuka','Asuka cycling Nara','Burial mounds and ancient ruins by bike'],
+        ['Stargazing at Mt Wakakusa','Mount Wakakusa Nara',"Clear nights with Nara's skyline below"],
+        ['Mount Yoshino hike','Mount Yoshino hiking','Hike beyond the cherry trees · UNESCO'],
+        ['Day trip — Koyasan (Mt Koya)','Mount Koya Japan','Mountain monastery complex south of Nara'],
+        ['Day trip — Iga ninja town','Iga Ueno Castle','Ninja heritage town · castle and museum'],
+        ['Soba making in Naramachi','soba making Nara','Hands-on noodle workshop'],
+        ['Forest bathing — Kasugayama','Kasugayama forest bathing','Shinrin-yoku in the primeval forest'],
+        ['Photography walk at golden hour','Nara Park photography','Deer and pagodas in low light']
+      ]},
+      {cat:'Shopping',items:[
+        ['Higashimuki Shopping Street','Higashimuki Shopping Street Nara','Souvenirs, food, traditional crafts'],
+        ['Mochiidono Arcade','Mochiidono Arcade Nara','Local crafts and food specialities'],
+        ['Konishi Street','Konishi Street Nara','Shopping street connecting Nara Park'],
+        ['Naramachi craft shops','Naramachi Nara shopping','Old merchant houses turned ateliers'],
+        ['Akahada-yaki pottery','Akahada-yaki Nara','Traditional Nara ceramics'],
+        ['Nara sumi ink shops','Kobaien sumi ink Nara','Heritage ink makers · since 1577'],
+        ['Nara fude — calligraphy brushes','Nara fude brush shop','The finest Japanese calligraphy brushes'],
+        ['Kakinoha sushi — local specialty','Kakinoha sushi Nara','Sushi wrapped in persimmon leaves · take home'],
+        ['Yamato-cha — Nara tea','Yamato-cha Nara','Local green tea variety'],
+        ['Yoshino cedar crafts','Yoshino cedar craft Nara','Boxes, chopsticks, woodware'],
+        ['Nakatanidou — mochi','Nakatanidou Nara','Famous yomogi mochi · take some home'],
+        ['Mahoroba Daibutsu pudding','Mahoroba Daibutsu Pudding Nara','Cult Nara dessert shop'],
+        ['Nara Family — department store','Nara Family Department Store','Local department store · everyday shopping'],
+        ['Yume Nara-kan — local crafts hub','Yume Nara-kan Nara','Showcase of Nara prefecture crafts'],
+        ['Yamato-yaki ceramics','Yamato-yaki Nara','Another distinct Nara pottery tradition'],
+        ['Antique shops around Naramachi','Naramachi antiques','Small antique stores tucked in old houses'],
+        ['Wagashi at Mannendo','Mannendo Nara','Heritage Japanese sweets'],
+        ['Yoshino kuzu (arrowroot)','Yoshino kuzu Nara','Famous Yoshino arrowroot products'],
+        ['Tofu shops in Naramachi','Naramachi tofu','Artisan tofu producers'],
+        ['Persimmon products — Nara specialty','Nara persimmon products','Dried persimmons, leaves, sweets']
+      ]}
+    ]
   };
+  const DISCOVER_CITIES=['Tokyo','Kyoto','Osaka','Nara'];
 
   const $=(s,c=document)=>c.querySelector(s);
   const $$=(s,c=document)=>Array.from(c.querySelectorAll(s));
@@ -800,20 +969,79 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     }).join('');
   }
 
-  function buildDiscover(){
-    const target=$('#discover-list');if(!target)return;
-    target.innerHTML=Object.entries(DISCOVER).map(([city,data])=>{
-      const sections=['Sightseeing','Activities','Shopping'].map(cat=>{
-        const items=data[cat].map(([title,q])=>
-          `<a class="disc-item" href="${mapsUrl(q)}" target="_blank" rel="noopener"><span class="t">${title}</span><span class="ar">Open Map →</span></a>`
-        ).join('');
-        return `<div class="disc-cat">${cat}</div>${items}`;
-      }).join('');
-      return `<div class="card"><div class="disc-city">${city}</div><div class="disc-city-sub">${data.sub}</div>${sections}</div>`;
-    }).join('');
+  // ─────────────────────────────────────────────────────────
+  // DISCOVER TAB — RENDER (Khoa template pattern, multi-city)
+  // ─────────────────────────────────────────────────────────
+  let DISCOVER_ACTIVE='Tokyo';
+  function escDisc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+  function discGm(q){return 'https://maps.google.com/?q='+encodeURIComponent(q||'Japan');}
+
+  function renderDiscover(){
+    const el=document.getElementById('discover-content');
+    if(!el)return;
+    const city=DISCOVER_ACTIVE;
+    const sections=DISCOVER[city]||[];
+
+    let h='<div class="disc-banner"><h2>🗾 Discover '+escDisc(city)+'</h2><p>Sightseeing · Activities · Shopping</p></div>';
+
+    // City selector pills
+    h+='<div class="disc-city-bar" role="tablist" aria-label="Select city">';
+    DISCOVER_CITIES.forEach(c=>{
+      h+='<button class="disc-city-pill'+(c===city?' active':'')+'" data-disc-city="'+escDisc(c)+'">'+escDisc(c)+'</button>';
+    });
+    h+='</div>';
+
+    // Scherrer card — appears on every city (the Ultimate Shopping List covers Japan)
+    h+='<div class="disc-scherrer">'
+      +'<div class="disc-scherrer-label">Editor\'s Reference</div>'
+      +'<div class="disc-scherrer-title">The Ultimate Shopping List</div>'
+      +'<div class="disc-scherrer-by"><span class="copy">©</span>John Scherrer</div>'
+      +'<p class="disc-scherrer-p">An extraordinary, hand-built Google Map of Japan\'s most considered shops &mdash; vintage, design, denim, ceramics, kitchenware, craft. The single best on-the-ground reference for serious shopping in Tokyo, Kyoto, Osaka and beyond.</p>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">'
+      +'<a class="disc-scherrer-cta" href="https://maps.app.goo.gl/y5dzkZR4L56yY3po8?g_st=i" target="_blank" rel="noopener">Open the Map →</a>'
+      +'<a class="disc-scherrer-ig" href="https://www.instagram.com/bigtime_makin_it_nice?igsh=MXNxMmE5Ym5hajc1Zg==" target="_blank" rel="noopener">📷 @bigtime_makin_it_nice</a>'
+      +'</div>'
+      +'<div class="disc-scherrer-tip">Most powerful when used alongside your live location &mdash; open the map and look for nearby pins wherever the afternoon ends up.</div>'
+      +'</div>';
+
+    // Rivera coffee card — also Japan-wide
+    h+='<div class="disc-scherrer" style="background:linear-gradient(180deg,#1a0f2e 0%,#2d1b47 100%);border-color:rgba(176,124,34,.15);">'
+      +'<div class="disc-scherrer-label">Editor\'s Reference</div>'
+      +'<div class="disc-scherrer-title">The Ultimate Coffee List</div>'
+      +'<div class="disc-scherrer-by"><span class="copy">©</span>Alex Rivera</div>'
+      +'<p class="disc-scherrer-p">A global map of Alex\'s favourite coffee shops &mdash; speciality roasters, neighbourhood kissaten, and hidden gems across the world, including an excellent selection throughout Japan.</p>'
+      +'<div class="disc-scherrer-tip" style="margin-bottom:14px">Open the map with your live location enabled and filter to what\'s nearby &mdash; the best way to find a great cup wherever the day takes you.</div>'
+      +'<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">'
+      +'<a class="disc-scherrer-cta" href="https://maps.app.goo.gl/YxU9bZiQoawn7oqy9?g_st=i" target="_blank" rel="noopener">Open the Map →</a>'
+      +'<a class="disc-scherrer-ig" href="https://www.instagram.com/alexrivio?igsh=d3pxcTNkbDhlNWhv" target="_blank" rel="noopener">📷 @alexrivio</a>'
+      +'</div>'
+      +'</div>';
+
+    // Category cards
+    sections.forEach(section=>{
+      h+='<div class="disc-card"><div class="disc-card-head"><div class="disc-card-head-title">'+escDisc(section.cat)+'</div></div><div class="disc-card-body">';
+      if(section.note){h+='<div class="disc-note">'+escDisc(section.note)+'</div>';}
+      section.items.forEach(item=>{
+        const subHtml=item[2]?'<div class="disc-item-sub">'+escDisc(item[2])+'</div>':'';
+        h+='<a class="disc-item" href="'+discGm(item[1])+'" target="_blank" rel="noopener">'
+          +'<div class="disc-item-info"><div class="disc-item-name">'+escDisc(item[0])+'</div>'+subHtml+'</div>'
+          +'<div class="disc-arrow">→</div></a>';
+      });
+      h+='</div></div>';
+    });
+
+    el.innerHTML=h;
+
+    // Wire up city pills
+    el.querySelectorAll('[data-disc-city]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const c=btn.getAttribute('data-disc-city');
+        if(c&&DISCOVER[c]){DISCOVER_ACTIVE=c;renderDiscover();window.scrollTo({top:0,behavior:'smooth'});}
+      });
+    });
   }
 
-  function init(){startClock();setupTabs();renderDays();setupFx();buildTables();buildDiscover();}
+  function init(){startClock();setupTabs();renderDays();setupFx();buildTables();renderDiscover();}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
