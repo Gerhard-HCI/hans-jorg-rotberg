@@ -141,6 +141,26 @@ main{max-width:720px;margin:0 auto;padding:0 16px 80px}
 .resn{font-size:12.5px;color:var(--ink-soft);margin:-6px 0 16px;padding:12px 14px;background:var(--paper-warm);border-radius:var(--rad-sm);border-left:2px solid var(--gold);line-height:1.55}
 .resn strong{color:var(--ink);font-family:var(--serif);font-style:italic;font-size:14.5px}
 
+/* Dietary card */
+.diet-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.diet-head .crit{font-size:9px;letter-spacing:.2em;background:var(--sakura);color:#fff;padding:3px 7px;border-radius:3px;font-weight:600}
+.diet-person{margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft)}
+.diet-person:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.diet-name{font-family:var(--serif);font-size:18px;font-weight:500;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.diet-name .badge-mini{font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;padding:2px 7px;border-radius:99px;background:var(--paper-warm);color:var(--ink-mute);border:1px solid var(--line)}
+.diet-list{margin:0;padding:0;list-style:none}
+.diet-list li{padding:7px 0;display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink-soft);border-top:1px solid var(--line-soft);line-height:1.5}
+.diet-list li:first-child{border-top:0}
+.diet-list .it{flex:1;color:var(--ink);font-weight:500}
+.diet-list .sv{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;padding:3px 9px;border-radius:99px;flex-shrink:0;white-space:nowrap;align-self:center}
+.diet-list .sv.avoid{background:#F4CCCC;color:#7a3c3c;border:1px solid #e0a8a8}
+.diet-list .sv.allergy{background:var(--sakura);color:#fff}
+.diet-jp{margin-top:18px;padding:12px 14px;background:var(--ink);color:#f3eee0;border-radius:var(--rad-sm)}
+.diet-jp-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);font-weight:600;margin-bottom:8px}
+.diet-jp-line{font-family:var(--serif);font-size:15px;line-height:1.5;margin-bottom:4px}
+.diet-jp-line .ro{font-style:italic;color:var(--gold-soft);font-size:13px;display:block;margin-top:2px}
+.diet-jp-en{font-size:11.5px;color:rgba(243,238,224,.55);font-style:italic;font-family:var(--serif);margin-top:8px;line-height:1.5}
+
 .legend{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 14px}
 .legend .b{font-size:9.5px;padding:4px 9px}
 
@@ -298,6 +318,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     <div class="h-rule"></div>
     <div class="h-for">A Self-Guided Journey for</div>
     <div class="h-guests">Dr. Hans-Jörg &amp; Greta Rotberg</div>
+    <div style="font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink-mute);margin-top:4px">+ two further guests · four in total</div>
     <div class="h-meta">
       <div>Tokyo Stay<strong>Otani Garden Tower · The Gate</strong></div>
       <div>Kyoto Stay<strong>The Gate Hotel</strong></div>
@@ -327,13 +348,51 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
   </div>
 
   <div class="card">
+    <div class="diet-head">
+      <h3 style="margin:0">Dietary Notes</h3>
+      <span class="crit">Critical</span>
+    </div>
+    <div class="resn">Submitted via the Happy Camper diet form · last updated 20 May 2026. Flagged in advance with every confirmed counter — please re-confirm in person on arrival at each meal.</div>
+
+    <div class="diet-person">
+      <div class="diet-name">Dr. Hans-Jörg Rotberg <span class="badge-mini">2 items</span></div>
+      <ul class="diet-list">
+        <li><span class="it">Uni · sea urchin · 雲丹</span><span class="sv avoid">Avoid</span></li>
+        <li><span class="it">Organ meats · hormone cuts · ホルモン</span><span class="sv avoid">Avoid</span></li>
+      </ul>
+    </div>
+
+    <div class="diet-person">
+      <div class="diet-name">Greta Rotberg <span class="badge-mini">5 items</span></div>
+      <ul class="diet-list">
+        <li><span class="it">Squid · イカ</span><span class="sv allergy">Mild allergy</span></li>
+        <li><span class="it">Octopus · タコ</span><span class="sv allergy">Mild allergy</span></li>
+        <li><span class="it">Namako · sea cucumber · ナマコ</span><span class="sv avoid">Avoid</span></li>
+        <li><span class="it">Uni · sea urchin · 雲丹</span><span class="sv avoid">Avoid</span></li>
+        <li><span class="it">Organ meats · hormone cuts · ホルモン</span><span class="sv avoid">Avoid</span></li>
+      </ul>
+    </div>
+
+    <div class="diet-jp" role="note" aria-label="Phrases for showing the chef">
+      <div class="diet-jp-label">📱 Show the chef · Japanese</div>
+      <div class="diet-jp-line">アレルギーがあります<span class="ro">Arerugii ga arimasu — I have allergies</span></div>
+      <div class="diet-jp-line">食べられません<span class="ro">Taberaremasen — I cannot eat …</span></div>
+      <div class="diet-jp-line" style="margin-top:10px;font-size:13.5px;line-height:1.7">
+        <strong>イカ・タコ・ナマコ・雲丹 (ウニ)・ホルモン</strong>
+        <span class="ro">Squid · Octopus · Sea cucumber · Sea urchin · Organ meats</span>
+      </div>
+      <div class="diet-jp-en">Show this card to any waitstaff or chef who needs the full list — copy/screenshot for offline use.</div>
+    </div>
+  </div>
+
+  <div class="card">
     <h3>¥ JPY · USD Converter</h3>
     <div class="fx">
       <div class="fxf"><label for="jpy">Japanese Yen</label><input id="jpy" type="number" inputmode="numeric" value="10000" min="0"></div>
       <div class="fxsw">⇄</div>
-      <div class="fxf"><label for="usd">US Dollar</label><input id="usd" type="number" inputmode="decimal" value="64.52" min="0" step="0.01"></div>
+      <div class="fxf"><label for="usd">US Dollar</label><input id="usd" type="number" inputmode="decimal" value="62.98" min="0" step="0.01"></div>
     </div>
-    <div class="fxrt"><span>1 USD = <strong id="rt">155</strong> JPY</span><button id="re">edit</button></div>
+    <div class="fxrt"><span>1 USD = <strong id="rt">158.78</strong> JPY</span><button id="re">edit</button></div>
   </div>
 
   <div class="card">
@@ -429,7 +488,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
   // status: confirmed | requested | walk-in | self | suggestion | tentative | transfer
   // gerhardJoins: true → dark "Gerhard joining tonight" callout on that stop
   const TRIP={
-    fxRate:155,
+    fxRate:158.78,
     days:[
       {date:'2026-05-25',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Arrival · Tokyo',stops:[
         {time:'08:50',period:'morning',title:'Narita Airport (NRT)',type:'arrival',status:'confirmed',locationName:'Narita International Airport',mapsQuery:'Narita International Airport',notes:"Clear immigration and collect baggage. Best transfers into central Tokyo: the Airport Limousine Bus direct to the New Otani (≈100 min, ¥3,200), the Narita Express to Tokyo Station then a short taxi (≈75 min), or a private taxi (≈70–90 min, ¥25–30,000)."},
@@ -439,31 +498,31 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 
       {date:'2026-05-26',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nakano',stops:[
         {time:'~13:00',period:'afternoon',title:'Soba lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo · near the hotel',style:'Soba · Casual',mapsQuery:'soba restaurant Akasaka Tokyo',notes:"A soba lunch near Akasaka or Aoyama sits well before the evening's sushi — light, palate-clean, and unmistakably Japanese. The New Otani concierge has a current list of favourites."},
-        {time:'20:30',period:'evening',title:'Sushi Nakano',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nakano, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nakano Tokyo',notes:"An elegant opening to the Tokyo chapter. Reservation in Dr. Hans-Jörg Rotberg's name — present it at the door. No fragrance. Punctuality essential — the meal begins simultaneously for every guest."}
+        {time:'20:30',period:'evening',title:'Sushi Nakano',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nakano, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nakano Tokyo',notes:"An elegant opening to the Tokyo chapter. Reservation in Dr. Hans-Jörg Rotberg's name — present it at the door. No fragrance. Punctuality essential. Dietary: no uni for either, no squid/octopus/namako for Greta — flagged with the counter."}
       ],notes:"Before Sushi Nakano: no perfume, cologne or scented hair products. Counter likely Hinoki cypress — remove rings, bracelets and watches before sitting."},
 
       {date:'2026-05-27',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakitori Shinohara',stops:[
         {time:'~13:00',period:'afternoon',title:'Pizza lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Pizza · Casual',mapsQuery:'Seirinkan pizza Tokyo',notes:"Tokyo's pizza scene is genuinely world-class — Seirinkan in Naka-Meguro is the legendary stop for Neapolitan tradition; Pizza Studio Tamaki nearer Roppongi is excellent and easier to walk in to. No reservations at either."},
-        {time:'Evening',period:'evening',title:'Yakitori Shinohara',type:'meal',status:'requested',locationName:'Yakitori Shinohara, Tokyo',style:'Yakitori · Counter',mapsQuery:'Yakitori Shinohara Tokyo',notes:"One of Tokyo's most respected yakitori counters — chicken from a single farm, charcoal-grilled course by course. Booking still in active pursuit — final time and confirmation will land via WhatsApp from Gerhard before this day. Reservation will be placed in Dr. Hans-Jörg Rotberg's name once confirmed."}
+        {time:'20:30',period:'evening',title:'Yakitori Shinohara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakitori Shinohara, Tokyo',style:'Yakitori · Counter',mapsQuery:'Yakitori Shinohara Tokyo',notes:"One of Tokyo's most respected yakitori counters — chicken from a single farm, charcoal-grilled course by course. Reservation in Dr. Hans-Jörg Rotberg's name."}
       ],notes:'Yakitori counters are warm and smoky — dress in something that can carry charcoal aroma home.'},
 
       {date:'2026-05-28',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakiniku Nakahara',stops:[
         {time:'~13:00',period:'afternoon',title:'Ramen lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Ramen · Casual',mapsQuery:'ramen restaurant Tokyo',notes:"Tokyo has more outstanding ramen counters than any city in the world. Tsuta in Yoyogi-Uehara remains one of the great shoyu bowls; Afuri's yuzu shio is a lighter classic. Walk in around 13:00 for short queues."},
         {time:'16:00',period:'afternoon',title:'Optional · forward heavy luggage to Kyoto',type:'logistics',status:'suggestion',locationName:'Hotel New Otani Tokyo Garden Tower',mapsQuery:'Hotel New Otani Tokyo Garden Tower',notes:"If preferred, the concierge can arrange Ta-Q-Bin overnight luggage forwarding directly to The Gate Hotel Kyoto — bags arrive ahead of you on Friday afternoon. Drop bags at the Garden Tower bell desk by 16:00 to make the cut-off."},
-        {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name."}
+        {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no organ meats / hormone cuts for either — flagged with the chef."}
       ],notes:'Last full Tokyo day before Kyoto. Pack tonight if not forwarding luggage.'},
 
       {date:'2026-05-29',city:'Kyoto',coords:{lat:35.0116,lon:135.7681},title:'Tokyo → Kyoto · Maeda',stops:[
         {time:'~09:00',period:'morning',title:'Nozomi Shinkansen · Tokyo → Kyoto',type:'transfer',status:'transfer',locationName:'Tokyo Station',mapsQuery:'Tokyo Station',notes:"Reserved Green Car seats recommended. Right-hand side gives the Mount Fuji view on a clear day. ~2h 15m. Book via SmartEX (smartex.jp)."},
         {time:'~12:00',period:'afternoon',title:'The Gate Hotel Kyoto Takasegawa',type:'hotel',status:'confirmed',locationName:'The Gate Hotel Kyoto Takasegawa',mapsQuery:'The Gate Hotel Kyoto Takasegawa',notes:"Check-in on the Takase canal in central Kyoto — an excellent base for Gion, the Kamo River and Nishiki Market, all within a fifteen-minute walk."},
         {time:'Afternoon',period:'afternoon',title:'Free afternoon in Kyoto',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Gion Kyoto',notes:"A first easy afternoon: a walk through Gion's preserved machiya streets, along the Kamo River, or up to Yasaka Shrine."},
-        {time:'19:00',period:'evening',title:'Maeda',type:'meal',status:'confirmed',covers:'2 covers · possibly 3',locationName:'Maeda, Kyoto',style:'Kyo-ryori · Counter',mapsQuery:'Maeda restaurant Kyoto',gerhardJoins:true,notes:"An exceptional Kyoto counter. Reservation in Dr. Hans-Jörg Rotberg's name. Headcount possibly 3 — please flag any change as early as possible."}
+        {time:'19:00',period:'evening',title:'Maeda',type:'meal',status:'confirmed',covers:'2 covers · possibly 3',locationName:'Maeda, Kyoto',style:'Kyo-ryori · Counter',mapsQuery:'Maeda restaurant Kyoto',gerhardJoins:true,notes:"An exceptional Kyoto counter. Reservation in Dr. Hans-Jörg Rotberg's name. Headcount possibly 3 — please flag any change as early as possible. Dietary: no uni or organ meats for either, no squid/octopus/namako for Greta — flagged with the chef."}
       ],notes:'Travel light to Kyoto if luggage was forwarded yesterday.'},
 
       {date:'2026-05-30',city:'Osaka',coords:{lat:34.6937,lon:135.5023},title:'Osaka day · Shabu Shabu',stops:[
         {time:'Morning',period:'morning',title:'Day trip to Osaka',type:'excursion',status:'suggestion',locationName:'Osaka',mapsQuery:'Osaka Castle',notes:"Osaka is 15 minutes from Kyoto on the Shinkansen, or under an hour on the limited express — both leave frequently from Kyoto Station. The day is naturally built around Osaka's unmistakable food culture."},
-        {time:'~12:30',period:'afternoon',title:'Kuromon Market · street food lunch',type:'meal',status:'suggestion',locationName:'Kuromon Ichiba Market, Osaka',style:'Street food · Walk-in',mapsQuery:'Kuromon Ichiba Market Osaka',notes:"Osaka's historic covered market — sea urchin, wagyu skewers, takoyaki, kushikatsu. Walk-in; graze slowly through several stalls."},
-        {time:'19:30',period:'evening',title:'Shabu Shabu · Osaka',type:'meal',status:'suggestion',locationName:'Osaka · Honmachi or Kitashinchi',style:'Shabu-Shabu · Premium beef',mapsQuery:'shabu shabu restaurant Osaka',notes:"Specific venue still being scoped — Happy Camper is targeting one of Osaka's most considered shabu-shabu counters. Final choice will land via WhatsApp from Gerhard 48 hours prior."},
+        {time:'~12:30',period:'afternoon',title:'Kuromon Market · street food lunch',type:'meal',status:'suggestion',locationName:'Kuromon Ichiba Market, Osaka',style:'Street food · Walk-in',mapsQuery:'Kuromon Ichiba Market Osaka',notes:"Osaka's historic covered market. Walk in and graze — but please note Greta's avoidances apply here as much as at counter: skip squid/octopus stalls (mild allergy), no uni or sea cucumber. Wagyu skewers, kushikatsu, takoyaki, oysters, fresh fruit are all safe and excellent."},
+        {time:'19:30',period:'evening',title:'Shabu Shabu · Osaka (or alternative)',type:'meal',status:'suggestion',locationName:'Osaka · Honmachi or Kitashinchi',style:'Shabu-Shabu · Premium beef',mapsQuery:'shabu shabu restaurant Osaka',notes:"Canvas notes \"shabu shabu or another recommendation\" — Happy Camper is scoping a premium counter. Final choice will land via WhatsApp from Gerhard 48 hours prior."},
         {time:'Late',period:'evening',title:'Return to Kyoto',type:'transfer',status:'transfer',locationName:'Shin-Osaka Station',mapsQuery:'Shin-Osaka Station',notes:'Shinkansen back to Kyoto is fifteen minutes — last departures run past 23:00.'}
       ],notes:'Comfortable shoes. Osaka in late May is warm and humid; light layers are best.'},
 
@@ -471,27 +530,27 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         {time:'Morning',period:'morning',title:'A Kyoto morning at your own pace',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Fushimi Inari Shrine',notes:"Fushimi Inari at first light is the quietest and most photogenic moment of the day. Arashiyama and the bamboo grove are best before 09:00. Kinkaku-ji and the Philosopher's Walk pair naturally as a half-day."},
         {time:'~13:00',period:'afternoon',title:'Kyoto lunch · your choice',type:'meal',status:'suggestion',locationName:'Kyoto',style:'Casual · Neighbourhood',mapsQuery:'restaurant Kyoto',notes:"Kyoto excels at unhurried neighbourhood lunches — karaage, omurice, or a teishoku set. The hotel concierge has a current list of favourites near each major sightseeing area."},
         {time:'Afternoon',period:'afternoon',title:'Nishiki Market or hotel onsen',type:'free',status:'suggestion',locationName:'Nishiki Market, Kyoto',mapsQuery:'Nishiki Market Kyoto',notes:"Nishiki Market is ten minutes on foot — five blocks of seafood, pickles and tofu. Alternatively, reserve a slot in the hotel's bath facilities and rest before dinner."},
-        {time:'19:00',period:'evening',title:'Wagyu Oka',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Wagyu Oka, Kyoto',style:'Wagyu · Aged beef',mapsQuery:'Oka wagyu Kyoto',notes:"One of the top wagyu restaurants in Kyoto. The chef's aged beef cooking technique is exceptional — rarely seen at this level in Japan, where most premium wagyu is served fresh. Reservation in Dr. Hans-Jörg Rotberg's name."}
+        {time:'19:00',period:'evening',title:'Wagyu Oka',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Wagyu Oka, Kyoto',style:'Wagyu · Aged beef',mapsQuery:'Oka wagyu Kyoto',notes:"One of the top wagyu restaurants in Kyoto. The chef's aged beef cooking technique is exceptional — rarely seen at this level in Japan, where most premium wagyu is served fresh. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no organ meats for either — flagged with the chef."}
       ],notes:"Oka holds a strict no-cancellation policy — once confirmed, the table is a firm commitment."},
 
-      {date:'2026-06-01',city:'Tokyo',coords:{lat:35.7100,lon:139.7967},title:'Kyoto → Tokyo · Cenci',stops:[
+      {date:'2026-06-01',city:'Tokyo',coords:{lat:35.7100,lon:139.7967},title:'Kyoto → Tokyo · Open evening',stops:[
         {time:'Morning',period:'morning',title:'Final Kyoto morning',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Kyoto',notes:"A short final morning — a quiet shrine, a tea house, a last walk along the canal. The hotel can forward luggage directly to The Gate Hotel Tokyo so you arrive unencumbered."},
         {time:'~14:00',period:'afternoon',title:'Nozomi Shinkansen · Kyoto → Tokyo',type:'transfer',status:'transfer',locationName:'Kyoto Station',mapsQuery:'Kyoto Station',notes:'Reserved Green Car seats. ~2h 15m to Tokyo Station; The Gate Hotel Kaminarimon is twenty minutes from the station by taxi.'},
         {time:'~17:00',period:'evening',title:'The Gate Hotel Tokyo Kaminarimon',type:'hotel',status:'confirmed',locationName:'The Gate Hotel Asakusa Kaminarimon, Tokyo',mapsQuery:'The Gate Hotel Kaminarimon Tokyo',notes:'Check-in for the second Tokyo stay. The rooftop terrace looks directly onto Senso-ji and the Skytree — best at dusk.'},
-        {time:'Evening',period:'evening',title:'Cenci',type:'meal',status:'suggestion',locationName:'Cenci, Kyoto',style:'Italian · Michelin one star',mapsQuery:'Cenci Kyoto',notes:"NOTE: Cenci is in Kyoto — listed on this Tokyo day in the working sheet as a suggestion for the family's consideration. The night could be reshaped around dinner in Kyoto before a late Shinkansen, or swapped for a Tokyo equivalent on arrival. Gerhard will confirm direction before this day."}
-      ],notes:"The Cenci entry is a planning suggestion only and needs a decision before this day."},
+        {time:'Evening',period:'evening',title:'Open evening · your call',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Asakusa Tokyo',notes:"No dinner committed tonight after the travel day. A light room-service evening at The Gate, a quiet walk to illuminated Senso-ji five minutes from the hotel, or a casual local meal in Asakusa. Gerhard available on WhatsApp for last-minute recommendations."}
+      ],notes:"A travel-light evening — no booking, by design. Decide on the night based on energy after the Shinkansen."},
 
       {date:'2026-06-02',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nihee',stops:[
         {time:'Day',period:'morning',title:'Tokyo at leisure',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"A flexible day. Worth considering: Kappabashi for Japanese knives and kitchenware, a teamLab visit in Toyosu, the Nezu Museum and a long lunch in Aoyama, or simply Hibiya Park and the Imperial Palace East Garden."},
         {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A neighbourhood lunch fitted to wherever the morning ends up.'},
-        {time:'20:00',period:'evening',title:'Sushi Nihee',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nihee, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nihee Tokyo',notes:"A second sushi counter — deliberately different in style and rhythm from Sushi Nakano. Reservation in Dr. Hans-Jörg Rotberg's name. The hotel can arrange a taxi 30 minutes before the seating."}
+        {time:'20:00',period:'evening',title:'Sushi Nihee',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nihee, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nihee Tokyo',notes:"A second sushi counter — deliberately different in style and rhythm from Sushi Nakano. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no uni for either, no squid/octopus/namako for Greta — flagged with the counter. The hotel can arrange a taxi 30 minutes before the seating."}
       ],notes:'No perfume, cologne or scented hair products before Sushi Nihee. The counter is small and intimate.'},
 
       {date:'2026-06-03',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · J-Free',stops:[
         {time:'Day',period:'morning',title:'Final full day · Tokyo',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"The last full day in Japan. A natural day for any final souvenir shopping in Aoyama or Ginza, a quiet temple visit, a return to a favourite from earlier in the week, or simply a long unhurried morning at the hotel."},
         {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A relaxed final-day lunch.'},
         {time:'Afternoon',period:'afternoon',title:'Pack and final preparations',type:'free',status:'suggestion',locationName:'Hotel',mapsQuery:'Tokyo',notes:'A quiet afternoon to pack and reset before the final dinner.'},
-        {time:'20:15',period:'evening',title:'J-Free',type:'meal',status:'confirmed',covers:'3 covers',locationName:'J-Free, Tokyo',style:'Counter · Closing dinner',mapsQuery:'J-Free restaurant Tokyo',gerhardJoins:true,notes:"A fitting close to the Japan chapter. Reservation in Dr. Hans-Jörg Rotberg's name · 3 covers booked."}
+        {time:'20:15',period:'evening',title:'J-Free',type:'meal',status:'confirmed',covers:'3 covers',locationName:'J-Free, Tokyo',style:'Counter · Closing dinner',mapsQuery:'J-Free restaurant Tokyo',gerhardJoins:true,notes:"A fitting close to the Japan chapter. Reservation in Dr. Hans-Jörg Rotberg's name · 3 covers booked. Dietary: no uni or organ meats for either, no squid/octopus/namako for Greta — flagged with the chef."}
       ],notes:'Pack tonight after dinner. The morning transfer to Haneda is unhurried but starts before peak traffic.'},
 
       {date:'2026-06-04',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Departure · Haneda',stops:[
@@ -533,18 +592,18 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
       ]},
       {cat:'Activities',items:[
         ['Sakurai Tea Experience','Sakurai Tea Experience Tokyo','Modern sado · 8-seat counter · 30 green teas'],
-        ['Tea ceremony in a traditional setting','tea ceremony Tokyo','Private sessions arranged via concierge'],
-        ['Private sushi-making class','sushi making class Tokyo','Hands-on, English-friendly'],
+        ['Tea ceremony in a traditional setting','Happo-en Garden Tokyo','Private sessions arranged via concierge'],
+        ['Private sushi-making class','Tsukiji Cooking Studio','Hands-on, English-friendly'],
         ['Kuge Crafts — kintsugi workshop','Kuge Crafts Shin-Koenji Tokyo','Pottery mended with gold-dusted lacquer'],
-        ['Knife shopping in Kappabashi','Kappabashi knife street Tokyo','Sharpening workshops available'],
-        ['Sumo morning practice (keiko) visit','sumo stable visit Tokyo','Strict protocol · arranged in advance'],
+        ['Knife shopping in Kappabashi','Kamata Hakensha Kappabashi','Sharpening workshops available'],
+        ['Sumo morning practice (keiko) visit','Arashio Stable Tokyo','Strict protocol · arranged in advance'],
         ['Kabuki at Kabukiza','Kabukiza Theatre Ginza Tokyo','Single-act tickets available'],
-        ['Architecture tour — Omotesando + Aoyama','Omotesando architecture Tokyo','Ando, SANAA, Ito, Kuma in one walk'],
+        ['Architecture tour — Omotesando + Aoyama','Omotesando Hills Tokyo','Ando, SANAA, Ito, Kuma in one walk'],
         ['Azabudai Hills — Heatherwick + teamLab','Azabudai Hills Tokyo',"Tokyo's newest mega-development"],
         ['Bar Benfiddich — cocktail omakase','Bar Benfiddich Shinjuku Tokyo','Herbal cocktail counter'],
         ['Tokyo Confidential — refined cocktails','Tokyo Confidential bar Tokyo','Hidden, low-lit, exceptional'],
-        ['Sakurai-style vinyl listening bars','vinyl bar Shibuya Tokyo','Shibuya and Ebisu specialist bars'],
-        ['Tokyo Bay sunset cruise','Tokyo Bay cruise Symphony','Symphony or Cruise Club Tokyo · private charter'],
+        ['Sakurai-style vinyl listening bars','JBS Jazz Blues Soul Tokyo','Shibuya and Ebisu specialist bars'],
+        ['Tokyo Bay sunset cruise','Hinode Pier Tokyo','Symphony or Cruise Club Tokyo · private charter'],
         ['Sento — traditional public bath','Kosugiyu Harajuku Harakado','Modern sento at Tokyu Plaza Harajuku'],
         ['Imperial Palace bicycle Sunday','Imperial Palace cycling Tokyo','Inner roads close to traffic Sundays'],
         ['Day trip to Kamakura','Kamakura Japan','Temples and ocean · ~1 hour from Tokyo'],
@@ -565,7 +624,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         ['Visvim — Tokyo flagships','Visvim Daikanyama Tokyo','Hiroki Nakamura · Americana craft'],
         ['Kapital — Ebisu / Daikanyama','Kapital Ebisu Tokyo','Indigo and craft denim'],
         ['Nakano Broadway — vintage watches','Nakano Broadway Tokyo','Multi-floor arcade · niche collectors'],
-        ['Oedo Antique Market','Oedo Antique Market Tokyo','1st and 3rd Sundays · Tokyo International Forum'],
+        ['Oedo Antique Market','Tokyo International Forum','1st and 3rd Sundays · Tokyo International Forum'],
         ['Amore Vintage — Omotesando','Amore Vintage Omotesando Tokyo','Hermès and Chanel vintage'],
         ['Hedy Daikanyama','Hedy Daikanyama','Designer handbags and vintage jewellery'],
         ['Komehyo — Ginza / Shinjuku','Komehyo Ginza','Japan\'s largest pre-owned luxury'],
@@ -600,26 +659,26 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         ['teamLab Biovortex Kyoto','teamLab Biovortex Kyoto','Immersive digital art experience']
       ]},
       {cat:'Activities',items:[
-        ['Tea ceremony in a Kyoto townhouse','tea ceremony machiya Kyoto','Private session in a restored machiya'],
-        ['Wagashi-making workshop','wagashi making class Kyoto','Seasonal Japanese sweets · hands-on'],
-        ['Kaiseki cooking class','kaiseki cooking class Kyoto','One-on-one with a chef · seasonal menu'],
-        ['Calligraphy session','calligraphy class Kyoto','Shodo basics in a traditional studio'],
-        ['Zen meditation (zazen)','zazen meditation Kyoto temple','Morning sessions at participating temples'],
-        ['Sake tasting in Fushimi','Fushimi sake brewery Kyoto','Japan\'s second-largest sake district'],
-        ['Maiko / geiko performance','geiko performance Gion Kyoto','Arranged via introduction'],
-        ['Kimono dressing + photography','kimono rental Kyoto','Half-day in full kimono · photo session'],
-        ['Pottery workshop in Higashiyama','Kyoto pottery workshop','Traditional kiln · pieces shipped after firing'],
-        ['Incense-making at Shoyeido','Shoyeido incense Kyoto','Blend your own under guidance'],
-        ['Kyoto cycling tour','Kyoto bicycle tour','Best way to cover the temple circuit'],
-        ['Hozugawa river boat ride','Hozugawa River boat ride','Scenic descent from Kameoka to Arashiyama'],
-        ['Sagano Romantic Train','Sagano Scenic Railway Kyoto','Open-air train through the valley'],
-        ['Nishijin weaving demonstration','Nishijin Textile Center Kyoto','Live looms · kimono traditions'],
+        ['Tea ceremony in a Kyoto townhouse','Camellia Tea Ceremony Kyoto','Private session in a restored machiya'],
+        ['Wagashi-making workshop','Kanshundo Higashimise Kyoto','Seasonal Japanese sweets · hands-on'],
+        ['Kaiseki cooking class','Haru Cooking Class Kyoto','One-on-one with a chef · seasonal menu'],
+        ['Calligraphy session','Kennin-ji Kyoto','Shodo basics in a traditional studio'],
+        ['Zen meditation (zazen)','Shunkoin Temple Kyoto','Morning sessions at participating temples'],
+        ['Sake tasting in Fushimi','Gekkeikan Okura Sake Museum Kyoto','Japan\'s second-largest sake district'],
+        ['Maiko / geiko performance','Gion Corner Kyoto','Arranged via introduction'],
+        ['Kimono dressing + photography','Yumeyakata Kimono Kyoto','Half-day in full kimono · photo session'],
+        ['Pottery workshop in Higashiyama','Kawai Kanjiro Memorial Museum Kyoto','Traditional kiln · pieces shipped after firing'],
+        ['Incense-making at Shoyeido','Shoyeido Honten Kyoto','Blend your own under guidance'],
+        ['Kyoto cycling tour','Kyoto Cycling Tour Project','Best way to cover the temple circuit'],
+        ['Hozugawa river boat ride','Hozugawa River Boat Ride Kameoka','Scenic descent from Kameoka to Arashiyama'],
+        ['Sagano Romantic Train','Sagano Romantic Train Torokko Saga Station','Open-air train through the valley'],
+        ['Nishijin weaving demonstration','Nishijin Textile Center','Live looms · kimono traditions'],
         ['Garden visit — Saiho-ji moss garden','Saiho-ji Kyoto','Application required by mail in advance'],
-        ['Shojin ryori — Buddhist temple lunch','shojin ryori Kyoto','Vegetarian temple cuisine'],
-        ['Kabuki at Minamiza','Minamiza Theatre Kyoto','When in season'],
-        ['Day trip to Uji','Uji Byodoin matcha','Matcha tea ceremonies + Byodoin temple'],
-        ['Day trip to Hieizan / Enryaku-ji','Enryaku-ji Mount Hiei','UNESCO mountain monastery'],
-        ['Kurama-Kibune ravine walk + onsen','Kurama Kibune Kyoto','Mountain shrine to onsen ryokan']
+        ['Shojin ryori — Buddhist temple lunch','Shigetsu Tenryu-ji Kyoto','Vegetarian temple cuisine'],
+        ['Kabuki at Minamiza','Minamiza Kabuki Theatre Kyoto','When in season'],
+        ['Day trip to Uji','Byodoin Temple Uji','Matcha tea ceremonies + Byodoin temple'],
+        ['Day trip to Hieizan / Enryaku-ji','Enryaku-ji Hieizan','UNESCO mountain monastery'],
+        ['Kurama-Kibune ravine walk + onsen','Kurama-dera Temple Kyoto','Mountain shrine to onsen ryokan']
       ]},
       {cat:'Shopping',items:[
         ['Nishiki Market — "Kyoto\'s kitchen"','Nishiki Market Kyoto','Five blocks of seafood, pickles, tofu'],
@@ -639,9 +698,9 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         ['Daimaru Kyoto — depachika','Daimaru Kyoto','Excellent food basement'],
         ['Takashimaya Kyoto','Takashimaya Kyoto','Department store with Kansai labels'],
         ['BAL — Shijo','BAL Kyoto Shijo','Mid-range Japanese + international fashion'],
-        ['Kobo-san flea market','Toji Temple Kobo-san market','21st of each month at Toji Temple'],
-        ['Tenjin-san flea market','Kitano Tenmangu market','25th of each month at Kitano Tenmangu'],
-        ['Aizenkobo — indigo dyeing','Aizenkobo Nishijin Kyoto','Traditional aizome indigo studio']
+        ['Kobo-san flea market','Toji Temple Kyoto','21st of each month at Toji Temple'],
+        ['Tenjin-san flea market','Kitano Tenmangu Shrine Kyoto','25th of each month at Kitano Tenmangu'],
+        ['Aizenkobo — indigo dyeing','Aizenkobo Indigo Studio Kyoto','Traditional aizome indigo studio']
       ]}
     ],
     Osaka:[
@@ -669,25 +728,25 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
       ]},
       {cat:'Activities',items:[
         ['Kuromon Ichiba Market food crawl','Kuromon Ichiba Market Osaka','Sea urchin, wagyu, takoyaki, kushikatsu'],
-        ['Dotonbori street-food tour','Dotonbori street food Osaka','Takoyaki, okonomiyaki, kushikatsu'],
-        ['Cooking class — takoyaki & okonomiyaki','okonomiyaki cooking class Osaka','Hands-on Osaka specialities'],
+        ['Dotonbori street-food tour','Dotonbori Osaka','Takoyaki, okonomiyaki, kushikatsu'],
+        ['Cooking class — takoyaki & okonomiyaki','Tsurutontan Soemoncho Osaka','Hands-on Osaka specialities'],
         ['Whisky tasting at Suntory Yamazaki','Suntory Yamazaki Distillery','Advance booking essential'],
-        ['Sake brewery visit — Itami','Itami sake brewery Osaka',"Birthplace of clear sake"],
+        ['Sake brewery visit — Itami','Konishi Brewing Company Itami',"Birthplace of clear sake"],
         ['Bunraku puppet theatre','National Bunraku Theatre Osaka','Traditional Japanese puppet drama'],
         ['Takarazuka Revue','Takarazuka Grand Theater','All-female musical theatre · short trip'],
-        ['Canes & Tales — cocktail bar','Canes Tales Waldorf Astoria Osaka','Hidden bar at the Waldorf · storytelling drinks'],
-        ['Craftroom — precision mixology','Craftroom Osaka Ekimae','Six seats · Ryu Fujii · Asia\'s 50 Best'],
-        ['Bar Bota — Four Seasons rooftop','Bar Bota Four Seasons Osaka','37th floor · Kansai-ingredient cocktails'],
-        ['Pendulum Clock — gin bar','Pendulum Clock Kitashinchi Osaka','Vintage gin specialist · Kitashinchi'],
-        ['Karuda — café-bar hybrid','Karuda Osaka','Espresso martinis and herbal gin'],
+        ['Canes & Tales — cocktail bar','Waldorf Astoria Osaka','Hidden bar at the Waldorf · storytelling drinks'],
+        ['Craftroom — precision mixology','Craftroom Cocktail Bar Osaka','Six seats · Ryu Fujii · Asia\'s 50 Best'],
+        ['Bar Bota — Four Seasons rooftop','Four Seasons Hotel Osaka','37th floor · Kansai-ingredient cocktails'],
+        ['Pendulum Clock — gin bar','Pendulum Clock Bar Osaka','Vintage gin specialist · Kitashinchi'],
+        ['Karuda — café-bar hybrid','Karuda Bar Osaka','Espresso martinis and herbal gin'],
         ['Kitashinchi izakaya crawl','Kitashinchi Osaka','Refined drinking and dining district'],
-        ['Tenma area — local izakaya','Tenma Osaka','Gritty, local, excellent'],
-        ['Cycle tour of the rivers','Osaka cycling tour','Through Nakanoshima and the canals'],
-        ['River cruise — Aqua-liner','Aqua-liner Osaka cruise','Through the heart of the city'],
-        ['Sumo tournament (March)','Osaka Prefectural Gymnasium','Haru basho · annual March tournament'],
-        ['Hanshin Tigers baseball','Koshien Stadium','When in season · Osaka\'s beloved team'],
+        ['Tenma area — local izakaya','Tenma Tenjin Shopping Street Osaka','Gritty, local, excellent'],
+        ['Cycle tour of the rivers','Nakanoshima Park Osaka','Through Nakanoshima and the canals'],
+        ['River cruise — Aqua-liner','Osakajo Port Aqualiner','Through the heart of the city'],
+        ['Sumo tournament (March)','Osaka-Jo Hall','Haru basho · annual March tournament'],
+        ['Hanshin Tigers baseball','Hanshin Koshien Stadium','When in season · Osaka\'s beloved team'],
         ['Onsen at Spa World','Spa World Osaka','Themed baths from around the world'],
-        ['Half-day to Mt Koya (Koyasan)','Mount Koya Japan','Shingon Buddhist monastery complex']
+        ['Half-day to Mt Koya (Koyasan)','Koyasan Okunoin','Shingon Buddhist monastery complex']
       ]},
       {cat:'Shopping',items:[
         ['Shinsaibashi-suji arcade','Shinsaibashi-suji Osaka','Long covered arcade · high-end + local'],
@@ -724,7 +783,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         ['Naramachi historic district','Naramachi Nara','Preserved merchant houses and shops'],
         ['Isuien Garden','Isuien Garden Nara','Pond garden · tea house · borrowed scenery'],
         ['Yoshikien Garden','Yoshikien Garden Nara','Three garden styles in one · free for visitors'],
-        ['Mount Wakakusa','Mount Wakakusa Nara','Hike up for panoramic views over Nara'],
+        ['Mount Wakakusa','Mount Wakakusayama Nara','Hike up for panoramic views over Nara'],
         ['Kasugayama Primeval Forest','Kasugayama Primeval Forest','Sacred untouched forest behind Kasuga Taisha'],
         ['Omiwa Shrine','Omiwa Shrine Nara',"Considered Japan's oldest shrine · sacred Mount Miwa"],
         ['Tamukeyama Hachimangu Shrine','Tamukeyama Hachimangu Nara','Great views from a historic site'],
@@ -736,48 +795,48 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         ['Murou-ji Temple','Murou-ji Nara',"Five-story pagoda · 'Women's Koyasan'"]
       ]},
       {cat:'Activities',items:[
-        ['Feed the Nara deer','Nara Park deer','Buy shika senbei crackers in the park'],
-        ['Kimono rental + walk in Naramachi','Naramachi kimono rental','Old streets in traditional dress'],
-        ['Calligraphy & sutra copying','Todai-ji sutra copying','Traditional shakyo at participating temples'],
-        ['Buddhist meditation session','Nara Zen meditation','At one of the great Nara temples'],
-        ['Sake tasting at Imanishi Seibei brewery','Imanishi Seibei Brewery Nara','Historic Nara sake'],
-        ['Sake tasting at Harushika brewery','Harushika sake brewery Nara','Founded 1884 · in the heart of Nara'],
-        ['Mochi pounding at Nakatanidou','Nakatanidou mochi Nara','Famous high-speed mochi performance'],
-        ['Tea ceremony in a Nara setting','tea ceremony Nara','Sometimes within temple precincts'],
-        ['Pottery workshop — Akahada-yaki','Akahada-yaki pottery Nara','Local Nara pottery tradition'],
-        ['Ink-making workshop','Nara sumi ink','Nara is the historic centre of sumi ink-making'],
-        ['Brush-making workshop','Nara fude brush','Calligraphy brushes made in Nara'],
-        ['Lantern-lit Kasuga Taisha (events)','Kasuga Taisha lantern festival','Mantoro festivals in February and August'],
-        ['Cycling tour of Asuka','Asuka cycling Nara','Burial mounds and ancient ruins by bike'],
+        ['Feed the Nara deer','Nara Park','Buy shika senbei crackers in the park'],
+        ['Kimono rental + walk in Naramachi','Naramachi Koshi-no-Ie Nara','Old streets in traditional dress'],
+        ['Calligraphy & sutra copying','Todai-ji Temple Nara','Traditional shakyo at participating temples'],
+        ['Buddhist meditation session','Toshodai-ji Temple Nara','At one of the great Nara temples'],
+        ['Sake tasting at Imanishi Seibei brewery','Imanishi Seibei Shoten Nara','Historic Nara sake'],
+        ['Sake tasting at Harushika brewery','Harushika Imanishi Sake Brewery Nara','Founded 1884 · in the heart of Nara'],
+        ['Mochi pounding at Nakatanidou','Nakatanidou Nara','Famous high-speed mochi performance'],
+        ['Tea ceremony in a Nara setting','Naramachi Nigiwai-no-Ie Nara','Sometimes within temple precincts'],
+        ['Pottery workshop — Akahada-yaki','Akahada-yaki Furutsuki Toho Nara','Local Nara pottery tradition'],
+        ['Ink-making workshop','Kobaien Nara','Nara is the historic centre of sumi ink-making'],
+        ['Brush-making workshop','Akashiya Nara Fude Brush','Calligraphy brushes made in Nara'],
+        ['Lantern-lit Kasuga Taisha (events)','Kasuga Taisha Shrine Nara','Mantoro festivals in February and August'],
+        ['Cycling tour of Asuka','Asuka Station Nara','Burial mounds and ancient ruins by bike'],
         ['Stargazing at Mt Wakakusa','Mount Wakakusa Nara',"Clear nights with Nara's skyline below"],
-        ['Mount Yoshino hike','Mount Yoshino hiking','Hike beyond the cherry trees · UNESCO'],
+        ['Mount Yoshino hike','Mount Yoshino Nara','Hike beyond the cherry trees · UNESCO'],
         ['Day trip — Koyasan (Mt Koya)','Mount Koya Japan','Mountain monastery complex south of Nara'],
-        ['Day trip — Iga ninja town','Iga Ueno Castle','Ninja heritage town · castle and museum'],
-        ['Soba making in Naramachi','soba making Nara','Hands-on noodle workshop'],
-        ['Forest bathing — Kasugayama','Kasugayama forest bathing','Shinrin-yoku in the primeval forest'],
-        ['Photography walk at golden hour','Nara Park photography','Deer and pagodas in low light']
+        ['Day trip — Iga ninja town','Iga Ueno Castle Mie','Ninja heritage town · castle and museum'],
+        ['Soba making in Naramachi','Naramachi Mechanical Toy Museum Nara','Hands-on noodle workshop'],
+        ['Forest bathing — Kasugayama','Kasugayama Primeval Forest','Shinrin-yoku in the primeval forest'],
+        ['Photography walk at golden hour','Nara Park','Deer and pagodas in low light']
       ]},
       {cat:'Shopping',items:[
         ['Higashimuki Shopping Street','Higashimuki Shopping Street Nara','Souvenirs, food, traditional crafts'],
         ['Mochiidono Arcade','Mochiidono Arcade Nara','Local crafts and food specialities'],
-        ['Konishi Street','Konishi Street Nara','Shopping street connecting Nara Park'],
+        ['Konishi Street','Konishi Sakura Street Nara','Shopping street connecting Nara Park'],
         ['Naramachi craft shops','Naramachi Nara shopping','Old merchant houses turned ateliers'],
         ['Akahada-yaki pottery','Akahada-yaki Nara','Traditional Nara ceramics'],
         ['Nara sumi ink shops','Kobaien sumi ink Nara','Heritage ink makers · since 1577'],
         ['Nara fude — calligraphy brushes','Nara fude brush shop','The finest Japanese calligraphy brushes'],
-        ['Kakinoha sushi — local specialty','Kakinoha sushi Nara','Sushi wrapped in persimmon leaves · take home'],
-        ['Yamato-cha — Nara tea','Yamato-cha Nara','Local green tea variety'],
+        ['Kakinoha sushi — local specialty','Hiraso Honten Nara','Sushi wrapped in persimmon leaves · take home'],
+        ['Yamato-cha — Nara tea','Tsukigase Tea Garden Nara','Local green tea variety'],
         ['Yoshino cedar crafts','Yoshino cedar craft Nara','Boxes, chopsticks, woodware'],
         ['Nakatanidou — mochi','Nakatanidou Nara','Famous yomogi mochi · take some home'],
         ['Mahoroba Daibutsu pudding','Mahoroba Daibutsu Pudding Nara','Cult Nara dessert shop'],
         ['Nara Family — department store','Nara Family Department Store','Local department store · everyday shopping'],
-        ['Yume Nara-kan — local crafts hub','Yume Nara-kan Nara','Showcase of Nara prefecture crafts'],
-        ['Yamato-yaki ceramics','Yamato-yaki Nara','Another distinct Nara pottery tradition'],
-        ['Antique shops around Naramachi','Naramachi antiques','Small antique stores tucked in old houses'],
-        ['Wagashi at Mannendo','Mannendo Nara','Heritage Japanese sweets'],
-        ['Yoshino kuzu (arrowroot)','Yoshino kuzu Nara','Famous Yoshino arrowroot products'],
-        ['Tofu shops in Naramachi','Naramachi tofu','Artisan tofu producers'],
-        ['Persimmon products — Nara specialty','Nara persimmon products','Dried persimmons, leaves, sweets']
+        ['Yume Nara-kan — local crafts hub','Nara Visitor Center Nara','Showcase of Nara prefecture crafts'],
+        ['Yamato-yaki ceramics','Yamato Bunkakan Nara','Another distinct Nara pottery tradition'],
+        ['Antique shops around Naramachi','Naramachi Nara','Small antique stores tucked in old houses'],
+        ['Wagashi at Mannendo','Mannendo Honten Nara','Heritage Japanese sweets'],
+        ['Yoshino kuzu (arrowroot)','Yoshino Kuzu Sojuan Nara','Famous Yoshino arrowroot products'],
+        ['Tofu shops in Naramachi','Tofu Asuka Naramachi','Artisan tofu producers'],
+        ['Persimmon products — Nara specialty','Nakagawa Masashichi Shoten Nara','Dried persimmons, leaves, sweets']
       ]}
     ]
   };
