@@ -134,6 +134,36 @@ main{max-width:720px;margin:0 auto;padding:0 16px 80px}
 .host .hl{font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,224,.6);display:block;margin-bottom:1px}
 .host .ht{font-family:var(--serif);font-style:italic;font-size:15px;font-weight:500}
 
+/* Dietary alert — surfaced on every meal stop with avoidances */
+.diet-alert{
+  margin-top:10px;
+  padding:9px 12px 9px 14px;
+  background:#fdf2f5;
+  border-left:3px solid var(--sakura);
+  border-radius:0 var(--rad-sm) var(--rad-sm) 0;
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-soft);
+}
+.diet-alert .di{
+  font-size:9px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:700;
+  color:var(--sakura);
+  padding:2px 7px;
+  background:#fff;
+  border:1px solid var(--sakura);
+  border-radius:3px;
+  flex-shrink:0;
+  margin-top:1px;
+  white-space:nowrap;
+}
+.diet-alert .dt strong{color:var(--ink);font-weight:600}
+
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);padding:22px 20px;margin-bottom:16px;box-shadow:var(--sh-sm)}
 .card h3{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:-.01em;margin:0 0 16px}
 .card h4{font-family:var(--serif);font-size:16px;font-weight:500;margin:18px 0 8px;color:var(--ink-soft)}
@@ -487,6 +517,10 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
   // [EDIT] TRIP DATA — source of truth: working planning xlsx
   // status: confirmed | requested | walk-in | self | suggestion | tentative | transfer
   // gerhardJoins: true → dark "Gerhard joining tonight" callout on that stop
+  // dietary: string (HTML allowed) → sakura ⚠ Dietary callout on that stop
+  // mapsLink: Google Maps share URL (https://maps.app.goo.gl/...) — used verbatim
+  //           for Map + Navigate buttons. Strongly preferred over mapsQuery for any
+  //           confirmed venue to avoid Google's fuzzy-search mis-pinning.
   const TRIP={
     fxRate:158.78,
     days:[
@@ -498,25 +532,25 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
 
       {date:'2026-05-26',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nakano',stops:[
         {time:'~13:00',period:'afternoon',title:'Soba lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo · near the hotel',style:'Soba · Casual',mapsQuery:'soba restaurant Akasaka Tokyo',notes:"A soba lunch near Akasaka or Aoyama sits well before the evening's sushi — light, palate-clean, and unmistakably Japanese. The New Otani concierge has a current list of favourites."},
-        {time:'20:30',period:'evening',title:'Sushi Nakano',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nakano, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nakano Tokyo',notes:"An elegant opening to the Tokyo chapter. Reservation in Dr. Hans-Jörg Rotberg's name — present it at the door. No fragrance. Punctuality essential. Dietary: no uni for either, no squid/octopus/namako for Greta — flagged with the counter."}
+        {time:'20:30',period:'evening',title:'Sushi Nakano',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nakano, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nakano Tokyo',mapsLink:'https://maps.app.goo.gl/6Dp4dP9d7xYurcax6?g_st=ic',dietary:"<strong>No uni</strong> for either; <strong>no squid, octopus or namako</strong> for Greta. Flagged with the counter in advance — please re-confirm in person.",notes:"An elegant opening to the Tokyo chapter. Reservation in Dr. Hans-Jörg Rotberg's name — present it at the door. No fragrance. Punctuality essential — the meal begins simultaneously for every guest."}
       ],notes:"Before Sushi Nakano: no perfume, cologne or scented hair products. Counter likely Hinoki cypress — remove rings, bracelets and watches before sitting."},
 
       {date:'2026-05-27',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakitori Shinohara',stops:[
         {time:'~13:00',period:'afternoon',title:'Pizza lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Pizza · Casual',mapsQuery:'Seirinkan pizza Tokyo',notes:"Tokyo's pizza scene is genuinely world-class — Seirinkan in Naka-Meguro is the legendary stop for Neapolitan tradition; Pizza Studio Tamaki nearer Roppongi is excellent and easier to walk in to. No reservations at either."},
-        {time:'20:30',period:'evening',title:'Yakitori Shinohara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakitori Shinohara, Tokyo',style:'Yakitori · Counter',mapsQuery:'Yakitori Shinohara Tokyo',notes:"One of Tokyo's most respected yakitori counters — chicken from a single farm, charcoal-grilled course by course. Reservation in Dr. Hans-Jörg Rotberg's name."}
+        {time:'20:30',period:'evening',title:'Yakitori Shinohara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakitori Shinohara, Tokyo',style:'Yakitori · Counter',mapsQuery:'Yakitori Shinohara Tokyo',dietary:"<strong>No organ skewers</strong> for either (liver, gizzard, heart, hatsu, reba). Standard at yakitori counters — flagged with the chef so substitutions are ready.",notes:"One of Tokyo's most respected yakitori counters — chicken from a single farm, charcoal-grilled course by course. Reservation in Dr. Hans-Jörg Rotberg's name."}
       ],notes:'Yakitori counters are warm and smoky — dress in something that can carry charcoal aroma home.'},
 
       {date:'2026-05-28',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Yakiniku Nakahara',stops:[
         {time:'~13:00',period:'afternoon',title:'Ramen lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',style:'Ramen · Casual',mapsQuery:'ramen restaurant Tokyo',notes:"Tokyo has more outstanding ramen counters than any city in the world. Tsuta in Yoyogi-Uehara remains one of the great shoyu bowls; Afuri's yuzu shio is a lighter classic. Walk in around 13:00 for short queues."},
         {time:'16:00',period:'afternoon',title:'Optional · forward heavy luggage to Kyoto',type:'logistics',status:'suggestion',locationName:'Hotel New Otani Tokyo Garden Tower',mapsQuery:'Hotel New Otani Tokyo Garden Tower',notes:"If preferred, the concierge can arrange Ta-Q-Bin overnight luggage forwarding directly to The Gate Hotel Kyoto — bags arrive ahead of you on Friday afternoon. Drop bags at the Garden Tower bell desk by 16:00 to make the cut-off."},
-        {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no organ meats / hormone cuts for either — flagged with the chef."}
+        {time:'20:30',period:'evening',title:'Yakiniku Nakahara',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Yakiniku Nakahara, Tokyo',style:'Premium Yakiniku',mapsQuery:'Yakiniku Nakahara Tokyo',dietary:"<strong>No organ meats / hormone cuts</strong> for either. Particularly important at yakiniku where these are often part of the standard progression — flagged with the chef in advance.",notes:"Considered one of the very top yakiniku restaurants in Japan. The owner-chef personally grills every course at the counter, serving each cut at the ideal moment. Reservation in Dr. Hans-Jörg Rotberg's name."}
       ],notes:'Last full Tokyo day before Kyoto. Pack tonight if not forwarding luggage.'},
 
       {date:'2026-05-29',city:'Kyoto',coords:{lat:35.0116,lon:135.7681},title:'Tokyo → Kyoto · Maeda',stops:[
         {time:'~09:00',period:'morning',title:'Nozomi Shinkansen · Tokyo → Kyoto',type:'transfer',status:'transfer',locationName:'Tokyo Station',mapsQuery:'Tokyo Station',notes:"Reserved Green Car seats recommended. Right-hand side gives the Mount Fuji view on a clear day. ~2h 15m. Book via SmartEX (smartex.jp)."},
         {time:'~12:00',period:'afternoon',title:'The Gate Hotel Kyoto Takasegawa',type:'hotel',status:'confirmed',locationName:'The Gate Hotel Kyoto Takasegawa',mapsQuery:'The Gate Hotel Kyoto Takasegawa',notes:"Check-in on the Takase canal in central Kyoto — an excellent base for Gion, the Kamo River and Nishiki Market, all within a fifteen-minute walk."},
         {time:'Afternoon',period:'afternoon',title:'Free afternoon in Kyoto',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Gion Kyoto',notes:"A first easy afternoon: a walk through Gion's preserved machiya streets, along the Kamo River, or up to Yasaka Shrine."},
-        {time:'19:00',period:'evening',title:'Maeda',type:'meal',status:'confirmed',covers:'2 covers · possibly 3',locationName:'Maeda, Kyoto',style:'Kyo-ryori · Counter',mapsQuery:'Maeda restaurant Kyoto',gerhardJoins:true,notes:"An exceptional Kyoto counter. Reservation in Dr. Hans-Jörg Rotberg's name. Headcount possibly 3 — please flag any change as early as possible. Dietary: no uni or organ meats for either, no squid/octopus/namako for Greta — flagged with the chef."}
+        {time:'19:00',period:'evening',title:'Maeda',type:'meal',status:'confirmed',covers:'2 covers · possibly 3',locationName:'Maeda, Kyoto',style:'Kyo-ryori · Counter',mapsQuery:'Maeda restaurant Kyoto',gerhardJoins:true,dietary:"<strong>No uni or organ meats</strong> for either; <strong>no squid, octopus or namako</strong> for Greta. Flagged with the chef.",notes:"An exceptional Kyoto counter. Reservation in Dr. Hans-Jörg Rotberg's name. Headcount possibly 3 — please flag any change as early as possible."}
       ],notes:'Travel light to Kyoto if luggage was forwarded yesterday.'},
 
       {date:'2026-05-30',city:'Osaka',coords:{lat:34.6937,lon:135.5023},title:'Osaka day · Shabu Shabu',stops:[
@@ -530,7 +564,7 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
         {time:'Morning',period:'morning',title:'A Kyoto morning at your own pace',type:'free',status:'suggestion',locationName:'Kyoto',mapsQuery:'Fushimi Inari Shrine',notes:"Fushimi Inari at first light is the quietest and most photogenic moment of the day. Arashiyama and the bamboo grove are best before 09:00. Kinkaku-ji and the Philosopher's Walk pair naturally as a half-day."},
         {time:'~13:00',period:'afternoon',title:'Kyoto lunch · your choice',type:'meal',status:'suggestion',locationName:'Kyoto',style:'Casual · Neighbourhood',mapsQuery:'restaurant Kyoto',notes:"Kyoto excels at unhurried neighbourhood lunches — karaage, omurice, or a teishoku set. The hotel concierge has a current list of favourites near each major sightseeing area."},
         {time:'Afternoon',period:'afternoon',title:'Nishiki Market or hotel onsen',type:'free',status:'suggestion',locationName:'Nishiki Market, Kyoto',mapsQuery:'Nishiki Market Kyoto',notes:"Nishiki Market is ten minutes on foot — five blocks of seafood, pickles and tofu. Alternatively, reserve a slot in the hotel's bath facilities and rest before dinner."},
-        {time:'19:00',period:'evening',title:'Wagyu Oka',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Wagyu Oka, Kyoto',style:'Wagyu · Aged beef',mapsQuery:'Oka wagyu Kyoto',notes:"One of the top wagyu restaurants in Kyoto. The chef's aged beef cooking technique is exceptional — rarely seen at this level in Japan, where most premium wagyu is served fresh. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no organ meats for either — flagged with the chef."}
+        {time:'19:00',period:'evening',title:'Wagyu Oka',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Wagyu Oka, Kyoto',style:'Wagyu · Aged beef',mapsQuery:'Oka wagyu Kyoto',dietary:"<strong>No organ meats / hormone cuts</strong> for either. Flagged with the chef.",notes:"One of the top wagyu restaurants in Kyoto. The chef's aged beef cooking technique is exceptional — rarely seen at this level in Japan, where most premium wagyu is served fresh. Reservation in Dr. Hans-Jörg Rotberg's name."}
       ],notes:"Oka holds a strict no-cancellation policy — once confirmed, the table is a firm commitment."},
 
       {date:'2026-06-01',city:'Tokyo',coords:{lat:35.7100,lon:139.7967},title:'Kyoto → Tokyo · Open evening',stops:[
@@ -543,14 +577,14 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
       {date:'2026-06-02',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · Sushi Nihee',stops:[
         {time:'Day',period:'morning',title:'Tokyo at leisure',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"A flexible day. Worth considering: Kappabashi for Japanese knives and kitchenware, a teamLab visit in Toyosu, the Nezu Museum and a long lunch in Aoyama, or simply Hibiya Park and the Imperial Palace East Garden."},
         {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A neighbourhood lunch fitted to wherever the morning ends up.'},
-        {time:'20:00',period:'evening',title:'Sushi Nihee',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nihee, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nihee Tokyo',notes:"A second sushi counter — deliberately different in style and rhythm from Sushi Nakano. Reservation in Dr. Hans-Jörg Rotberg's name. Dietary: no uni for either, no squid/octopus/namako for Greta — flagged with the counter. The hotel can arrange a taxi 30 minutes before the seating."}
+        {time:'20:00',period:'evening',title:'Sushi Nihee',type:'meal',status:'confirmed',covers:'2 covers',locationName:'Sushi Nihee, Tokyo',style:'Sushi · Omakase counter',mapsQuery:'Sushi Nihee Tokyo',dietary:"<strong>No uni</strong> for either; <strong>no squid, octopus or namako</strong> for Greta. Flagged with the counter.",notes:"A second sushi counter — deliberately different in style and rhythm from Sushi Nakano. Reservation in Dr. Hans-Jörg Rotberg's name. The hotel can arrange a taxi 30 minutes before the seating."}
       ],notes:'No perfume, cologne or scented hair products before Sushi Nihee. The counter is small and intimate.'},
 
       {date:'2026-06-03',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Tokyo · J-Free',stops:[
         {time:'Day',period:'morning',title:'Final full day · Tokyo',type:'free',status:'suggestion',locationName:'Tokyo',mapsQuery:'Tokyo',notes:"The last full day in Japan. A natural day for any final souvenir shopping in Aoyama or Ginza, a quiet temple visit, a return to a favourite from earlier in the week, or simply a long unhurried morning at the hotel."},
         {time:'~13:00',period:'afternoon',title:'Lunch · your choice',type:'meal',status:'suggestion',locationName:'Tokyo',mapsQuery:'restaurant Tokyo',notes:'A relaxed final-day lunch.'},
         {time:'Afternoon',period:'afternoon',title:'Pack and final preparations',type:'free',status:'suggestion',locationName:'Hotel',mapsQuery:'Tokyo',notes:'A quiet afternoon to pack and reset before the final dinner.'},
-        {time:'20:15',period:'evening',title:'J-Free',type:'meal',status:'confirmed',covers:'3 covers',locationName:'J-Free, Tokyo',style:'Counter · Closing dinner',mapsQuery:'J-Free restaurant Tokyo',gerhardJoins:true,notes:"A fitting close to the Japan chapter. Reservation in Dr. Hans-Jörg Rotberg's name · 3 covers booked. Dietary: no uni or organ meats for either, no squid/octopus/namako for Greta — flagged with the chef."}
+        {time:'20:15',period:'evening',title:'J-Free',type:'meal',status:'confirmed',covers:'3 covers',locationName:'J-Free, Tokyo',style:'Counter · Closing dinner',mapsQuery:'J-Free restaurant Tokyo',gerhardJoins:true,dietary:"<strong>No uni or organ meats</strong> for either; <strong>no squid, octopus or namako</strong> for Greta. Flagged with the chef.",notes:"A fitting close to the Japan chapter. Reservation in Dr. Hans-Jörg Rotberg's name · 3 covers booked."}
       ],notes:'Pack tonight after dinner. The morning transfer to Haneda is unhurried but starts before peak traffic.'},
 
       {date:'2026-06-04',city:'Tokyo',coords:{lat:35.6812,lon:139.7671},title:'Departure · Haneda',stops:[
@@ -893,17 +927,22 @@ footer .tag{font-family:var(--serif);font-style:italic;font-size:14px;color:var(
     const sty=s.style?`<div class="st-style">${s.style}</div>`:'';
     const nt=s.notes?`<p class="st-notes">${s.notes}</p>`:'';
     const mq=s.mapsQuery||s.locationName||'';
+    // Prefer explicit mapsLink (Google Maps short URL) — falls back to fuzzy search only when no link exists
+    const mapsHref=s.mapsLink||mapsUrl(mq);
+    const dirHref=s.mapsLink||dirUrl(mq);
     const host=s.gerhardJoins?`<div class="host"><div class="hm">G</div><div><span class="hl">At the table</span><span class="ht">Gerhard joining tonight</span></div></div>`:'';
+    const diet=s.dietary?`<div class="diet-alert" role="note"><span class="di">⚠ Dietary</span><div class="dt">${s.dietary}</div></div>`:'';
     return `<div class="stop">
       ${s.time?`<div class="st-time">${s.time}</div>`:''}
       <h4 class="st-title">${s.title}</h4>
       ${sty}
       <div class="brow"><span class="b ${st}">${SL[st]||st}</span>${cov}</div>
       ${nt}
+      ${diet}
       ${host}
       <div class="acts">
-        <a class="act p" href="${mapsUrl(mq)}" target="_blank" rel="noopener">📍 Open in Maps</a>
-        <a class="act" href="${dirUrl(mq)}" target="_blank" rel="noopener">🧭 Navigate</a>
+        <a class="act p" href="${mapsHref}" target="_blank" rel="noopener">📍 Open in Maps</a>
+        <a class="act" href="${dirHref}" target="_blank" rel="noopener">🧭 Navigate</a>
         <button class="act" data-copy="${encodeURIComponent(s.locationName||mq)}">📋 Copy</button>
       </div>
     </div>`;
